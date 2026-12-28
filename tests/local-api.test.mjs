@@ -227,11 +227,52 @@ test("本地交卷判分、结果回查与刷新后会话持久化", async () =>
   assert.ok(empty.data.results.every((item) => item.selected.length === 0 && !item.correct));
 });
 
+test("模拟卷权重与蓝图已按新题库调整，Node 版与在线版组卷一致", async () => {
+  const expectedWeights = [3, 7, 18, 15, 14, 3, 26, 5, 9];
+  const expectedBlueprintTotals = [2, 4, 11, 9, 9, 2, 15, 3, 5];
+  const remoteMeta = await http("/api/meta");
+  const localMeta = await local.request("/meta");
+
+  for (const payload of [remoteMeta.body.data, localMeta.data]) {
+    assert.deepEqual(payload.chapters.map((chapter) => chapter.weight), expectedWeights);
+    assert.deepEqual(payload.chapters.map((chapter) => chapter.blueprintTotal), expectedBlueprintTotals);
+    assert.equal(payload.chapters.reduce((sum, chapter) => sum + chapter.weight, 0), 100);
+    assert.equal(payload.chapters.reduce((sum, chapter) => sum + chapter.blueprintTotal, 0), 60);
+    assert.equal(payload.stats.questionCount, 1114);
+    assert.deepEqual(payload.stats.byType, { single: 389, multi: 494, judge: 231 });
+    for (const chapter of payload.chapters) {
+      const score = payload.types.reduce(
+        (sum, type) => sum + (chapter.blueprint[type.id] || 0) * type.points,
+        0
+      );
+      assert.equal(chapter.weight, score, `${chapter.label}: 权重应等于该模块在试卷中的分值`);
+    }
+  }
+
+  const remoteExam = (await http("/api/exams", { method: "POST", body: { seed: "weights-seed" } })).body.data;
+  const localExam = (await local.request("/exams", { method: "POST", body: { seed: "weights-seed" } })).data;
+  assert.deepEqual(localExam.questions.map((question) => question.id), remoteExam.questions.map((question) => question.id));
+  for (const exam of [remoteExam, localExam]) {
+    for (const chapter of remoteMeta.body.data.chapters) {
+      const inChapter = exam.questions.filter((question) => question.chapter === chapter.id);
+      assert.equal(inChapter.length, chapter.blueprintTotal, `${chapter.label}: 组卷题量与蓝图不一致`);
+      for (const type of remoteMeta.body.data.types) {
+        assert.equal(
+          inChapter.filter((question) => question.type === type.id).length,
+          chapter.blueprint[type.id] || 0,
+          `${chapter.label} ${type.name}: 组卷题量与蓝图不一致`
+        );
+      }
+      assert.equal(inChapter.reduce((sum, question) => sum + question.points, 0), chapter.weight);
+    }
+  }
+});
+
 test("GitHub Pages 构建产物完整且脚本按顺序加载", async () => {
   const outDir = await mkdtemp(path.join(os.tmpdir(), "xinghuo-pages-"));
   try {
     const result = await buildPages({ outDir });
-    assert.equal(result.files, 300);
+    assert.equal(result.files, 1114);
     assert.equal(result.outDir, path.resolve(outDir));
 
     const indexHtml = await readFile(path.join(outDir, "index.html"), "utf8");
@@ -246,16 +287,18 @@ test("GitHub Pages 构建产物完整且脚本按顺序加载", async () => {
     const sandbox = { window: {} };
     vm.runInNewContext(dataScript, sandbox);
     const embedded = sandbox.window.__XINGHUO_QUIZ_DATA__;
-    assert.equal(embedded.questions.length, 300);
-    assert.equal(embedded.meta.stats.questionCount, 300);
+    assert.equal(embedded.questions.length, 1114);
+    assert.equal(embedded.meta.stats.questionCount, 1114);
+    assert.equal(embedded.questions.filter((question) => question.source.startsWith("补充题")).length, 814);
     assert.equal(embedded.openapi.openapi, "3.0.3");
     assert.ok(embedded.review.modules.length === 9);
 
     const embeddedApi = createLocalApi(embedded, { storage: new MemoryStorage() });
     const meta = await embeddedApi.request("/meta");
-    assert.equal(meta.data.stats.questionCount, 300);
+    assert.equal(meta.data.stats.questionCount, 1114);
+    assert.deepEqual(asWire(meta.data.chapters.map((chapter) => chapter.weight)), [3, 7, 18, 15, 14, 3, 26, 5, 9]);
     const picked = await embeddedApi.request("/questions?chapter=m2&type=single&limit=200&includeAnswer=false");
-    assert.equal(picked.data.length, 15);
+    assert.equal(picked.data.length, 64);
     assert.equal("answer" in picked.data[0], false);
 
     for (const file of ["favicon.svg", "openapi.json", ".nojekyll", "assets/styles.css", "assets/app.js", "assets/quiz-local-api.js"]) {

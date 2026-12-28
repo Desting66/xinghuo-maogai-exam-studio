@@ -6,7 +6,7 @@
     "title": "毛泽东思想和中国特色社会主义理论体系概论",
     "subtitle": "习题 · 模考 · 考点速览",
     "edition": "2023年版",
-    "description": "依据《毛泽东思想和中国特色社会主义理论体系概论》（2023年版）导论与第一至第八章整理，共9个研习模块、300道原创习题，提供随机组卷、即时判分与开放习题接口。",
+    "description": "依据《毛泽东思想和中国特色社会主义理论体系概论》（2023年版）导论与第一至第八章整理，共9个研习模块、1114道习题（其中300道原创题、814道补充题），提供随机组卷、即时判分与开放习题接口。",
     "textbook": {
       "title": "毛泽东思想和中国特色社会主义理论体系概论（2023年版）",
       "publisher": "高等教育出版社",
@@ -67,11 +67,11 @@
       "short": "第一章",
       "title": "毛泽东思想及其历史地位",
       "summary": "历史条件、发展进程、主要内容、活的灵魂与历史地位。",
-      "weight": 14,
+      "weight": 7,
       "blueprint": {
-        "single": 3,
+        "single": 1,
         "multi": 1,
-        "judge": 5
+        "judge": 2
       },
       "accent": "#a33127"
     },
@@ -81,11 +81,11 @@
       "short": "第二章",
       "title": "新民主主义革命理论",
       "summary": "总路线、基本纲领、革命道路与三大法宝。",
-      "weight": 17,
+      "weight": 18,
       "blueprint": {
         "single": 3,
         "multi": 2,
-        "judge": 5
+        "judge": 6
       },
       "accent": "#ca6b2e"
     },
@@ -95,9 +95,9 @@
       "short": "第三章",
       "title": "社会主义改造理论",
       "summary": "过渡时期总路线、三大改造道路和历史经验。",
-      "weight": 11,
+      "weight": 15,
       "blueprint": {
-        "single": 2,
+        "single": 4,
         "multi": 1,
         "judge": 4
       },
@@ -109,11 +109,11 @@
       "short": "第四章",
       "title": "社会主义建设道路初步探索的理论成果",
       "summary": "《论十大关系》、两类矛盾学说与初步探索的经验。",
-      "weight": 10,
+      "weight": 14,
       "blueprint": {
-        "single": 2,
+        "single": 3,
         "multi": 1,
-        "judge": 3
+        "judge": 5
       },
       "accent": "#527a6a"
     },
@@ -123,11 +123,11 @@
       "short": "第五章",
       "title": "中国特色社会主义理论体系的形成发展",
       "summary": "时代条件、历史进程与理论体系的构成，理解中国特色社会主义理论体系如何形成发展。",
-      "weight": 8,
+      "weight": 3,
       "blueprint": {
         "single": 1,
-        "multi": 1,
-        "judge": 3
+        "multi": 0,
+        "judge": 1
       },
       "accent": "#4f6a8a"
     },
@@ -137,11 +137,11 @@
       "short": "第六章",
       "title": "邓小平理论",
       "summary": "解放思想、实事求是；社会主义本质、初级阶段、改革开放与“三步走”战略。",
-      "weight": 18,
+      "weight": 26,
       "blueprint": {
-        "single": 4,
-        "multi": 2,
-        "judge": 4
+        "single": 5,
+        "multi": 3,
+        "judge": 7
       },
       "accent": "#9a6b2f"
     },
@@ -151,9 +151,9 @@
       "short": "第七章",
       "title": "“三个代表”重要思想",
       "summary": "核心观点、主要内容与历史地位，创造性回答建设什么样的党、怎样建设党。",
-      "weight": 9,
+      "weight": 5,
       "blueprint": {
-        "single": 2,
+        "single": 0,
         "multi": 1,
         "judge": 2
       },
@@ -165,11 +165,11 @@
       "short": "第八章",
       "title": "科学发展观",
       "summary": "第一要义、核心立场、基本要求、根本方法，以及新世纪新阶段的发展理论。",
-      "weight": 10,
+      "weight": 9,
       "blueprint": {
         "single": 2,
         "multi": 1,
-        "judge": 3
+        "judge": 2
       },
       "accent": "#4c7c5a"
     }
