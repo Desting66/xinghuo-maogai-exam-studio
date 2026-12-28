@@ -15,8 +15,9 @@ test("题库、课程蓝图与考点速览结构完整", async () => {
   assert.equal(course.chapters[0].title, "马克思主义中国化时代化的历史进程与理论成果");
   assert.equal(course.chapters.find((chapter) => chapter.id === "ch5").label, "第五章");
   assert.equal(course.chapters.find((chapter) => chapter.id === "m1").title, "毛泽东思想及其历史地位");
-  assert.equal(questions.length, 300);
-  assert.equal(new Set(questions.map((question) => question.id)).size, 300);
+  assert.equal(questions.length, 1114);
+  assert.equal(new Set(questions.map((question) => question.id)).size, 1114);
+  assert.equal(questions.filter((question) => question.source.startsWith("补充题")).length, 814);
   assert.equal(course.chapters.length, 9);
   assert.equal(review.modules.length, 9);
 
@@ -37,7 +38,7 @@ test("题库、课程蓝图与考点速览结构完整", async () => {
       assert.deepEqual(question.options, ["正确", "错误"], `${question.id}: 判断题选项错误`);
     }
   }
-  assert.deepEqual(typeTotal, { single: 150, multi: 50, judge: 100 });
+  assert.deepEqual(typeTotal, { single: 389, multi: 494, judge: 231 });
 
   let weightTotal = 0;
   let blueprintTotal = 0;
@@ -46,9 +47,17 @@ test("题库、课程蓝图与考点速览结构完整", async () => {
     weightTotal += chapter.weight;
     const counts = { single: 0, multi: 0, judge: 0 };
     for (const question of questions.filter((item) => item.chapter === chapter.id)) counts[question.type] += 1;
-    const expectedCounts = chapter.id === "m1"
-      ? { single: 30, multi: 10, judge: 20 }
-      : { single: 15, multi: 5, judge: 10 };
+    const expectedCounts = {
+      intro: { single: 24, multi: 13, judge: 15 },
+      m1: { single: 51, multi: 33, judge: 32 },
+      m2: { single: 64, multi: 75, judge: 40 },
+      m3: { single: 64, multi: 52, judge: 39 },
+      m4: { single: 63, multi: 43, judge: 41 },
+      ch5: { single: 18, multi: 18, judge: 16 },
+      ch6: { single: 68, multi: 148, judge: 26 },
+      ch7: { single: 20, multi: 38, judge: 12 },
+      ch8: { single: 17, multi: 74, judge: 10 }
+    }[chapter.id];
     assert.deepEqual(counts, expectedCounts, `${chapter.label}: 题库分布不符合预期`);
 
     let chapterScore = 0;

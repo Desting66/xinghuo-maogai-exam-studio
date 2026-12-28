@@ -738,7 +738,7 @@
         <div class="hero-copy">
           <p class="hero-kicker"><span class="rule"></span>${esc(meta.course.edition)} · 高校思政课专题复习</p>
           <h1>把理论学深，<br><em>把题目做透。</em></h1>
-          <p class="hero-lead">依据 2023 年版教材，<strong>${esc(String(stats.chapterCount))} 个研习模块、${esc(String(stats.questionCount))} 道原创习题</strong>，从章节练习到全真模考，让每一次作答都有清晰的反馈。</p>
+          <p class="hero-lead">依据 2023 年版教材，<strong>${esc(String(stats.chapterCount))} 个研习模块、${esc(String(stats.questionCount))} 道习题</strong>，从章节练习到全真模考，让每一次作答都有清晰的反馈。</p>
           <div class="hero-actions">
             <button type="button" class="btn btn-gold" data-action="${active ? "resume-exam" : "start-exam"}">${icon("sparkle")} ${active ? "继续模拟考试" : "开始全真模考"} ${icon("arrow-right")}</button>
             <a class="btn btn-ghost" href="#/practice">${icon("practice")} 先做章节练习</a>

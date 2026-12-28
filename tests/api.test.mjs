@@ -36,13 +36,13 @@ test("健康检查、元数据与 CORS", async () => {
   const health = await request("/api/health");
   assert.equal(health.status, 200);
   assert.equal(health.body.data.status, "ok");
-  assert.equal(health.body.data.questionCount, 300);
+  assert.equal(health.body.data.questionCount, 1114);
 
   const meta = await request("/api/meta");
   assert.equal(meta.status, 200);
-  assert.equal(meta.body.data.stats.questionCount, 300);
+  assert.equal(meta.body.data.stats.questionCount, 1114);
   assert.equal(meta.body.data.chapters.length, 9);
-  assert.deepEqual(meta.body.data.stats.byType, { single: 150, multi: 50, judge: 100 });
+  assert.deepEqual(meta.body.data.stats.byType, { single: 389, multi: 494, judge: 231 });
   assert.equal(meta.body.data.chapters.reduce((sum, chapter) => sum + chapter.weight, 0), 100);
 
   const chapters = await request("/api/chapters");
@@ -62,8 +62,8 @@ test("健康检查、元数据与 CORS", async () => {
 test("取题筛选、答案隐藏、随机种子与单题接口", async () => {
   const hidden = await request("/api/questions?chapter=m2&type=single&limit=200&includeAnswer=false");
   assert.equal(hidden.status, 200);
-  assert.equal(hidden.body.data.length, 15);
-  assert.equal(hidden.body.pagination.total, 15);
+  assert.equal(hidden.body.data.length, 64);
+  assert.equal(hidden.body.pagination.total, 64);
   for (const question of hidden.body.data) {
     assert.ok(question.id.startsWith("m2-s"));
     assert.equal("answer" in question, false);
@@ -79,7 +79,7 @@ test("取题筛选、答案隐藏、随机种子与单题接口", async () => {
   const pagination = await request("/api/questions?limit=7&offset=3");
   assert.equal(pagination.body.data.length, 7);
   assert.equal(pagination.body.pagination.offset, 3);
-  assert.equal(pagination.body.pagination.total, 300);
+  assert.equal(pagination.body.pagination.total, 1114);
 
   const one = await request("/api/questions/m2-s06");
   assert.equal(one.status, 200);

@@ -3,7 +3,7 @@
   "info": {
     "title": "星火研习室 · 毛泽东思想和中国特色社会主义理论体系概论习题 API",
     "version": "1.0.0",
-    "description": "毛泽东思想和中国特色社会主义理论体系概论（2023年版）习题与模拟考试接口。提供 9 个研习模块、300 道原创习题（150 单选、50 多选、100 判断），支持按模块与题型随机抽题、服务端判分、按蓝图随机组卷，以及交卷后的逐题解析与统计。所有接口无需鉴权，开放 CORS。"
+    "description": "毛泽东思想和中国特色社会主义理论体系概论（2023年版）习题与模拟考试接口。提供 9 个研习模块、1114 道习题（389 单选、494 多选、231 判断），支持按模块与题型随机抽题、服务端判分、按蓝图随机组卷，以及交卷后的逐题解析与统计。所有接口无需鉴权，开放 CORS。"
   },
   "servers": [
     {
@@ -56,7 +56,7 @@
                         "service": { "type": "string", "example": "xinghuo-maogai-api" },
                         "version": { "type": "string", "example": "1.0.0" },
                         "course": { "type": "string", "example": "毛泽东思想和中国特色社会主义理论体系概论" },
-                        "questionCount": { "type": "integer", "example": 300 },
+                        "questionCount": { "type": "integer", "example": 1114 },
                         "uptimeSeconds": { "type": "integer", "example": 42 },
                         "time": { "type": "string", "format": "date-time" }
                       }
@@ -441,7 +441,7 @@
           "short": { "type": "string", "example": "第二章" },
           "title": { "type": "string", "example": "新民主主义革命理论" },
           "summary": { "type": "string" },
-          "weight": { "type": "integer", "example": 25 },
+          "weight": { "type": "integer", "example": 26 },
           "accent": { "type": "string", "example": "#ca6b2e" },
           "blueprint": {
             "type": "object",
