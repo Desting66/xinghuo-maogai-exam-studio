@@ -1,0 +1,177 @@
+{
+  "version": "1.0.0",
+  "storageKey": "xinghuo-maogai-study-v1",
+  "course": {
+    "brand": "星火研习室",
+    "title": "毛泽东思想和中国特色社会主义理论体系概论",
+    "subtitle": "习题 · 模考 · 考点速览",
+    "edition": "2023年版",
+    "description": "依据《毛泽东思想和中国特色社会主义理论体系概论》（2023年版）导论与第一至第八章整理，共9个研习模块、300道原创习题，提供随机组卷、即时判分与开放习题接口。",
+    "textbook": {
+      "title": "毛泽东思想和中国特色社会主义理论体系概论（2023年版）",
+      "publisher": "高等教育出版社",
+      "edition": "2023年2月第8版",
+      "isbn": "978-7-04-059903-9",
+      "scope": "导论、第一至第八章（“毛泽东思想的活的灵魂”归入第一章）"
+    },
+    "disclaimer": "本站为学习辅助工具，题目与解析为原创整理，请以正版教材和教师要求为准。"
+  },
+  "types": [
+    {
+      "id": "single",
+      "name": "单项选择题",
+      "short": "单选",
+      "points": 2,
+      "rule": "每题只有一个正确选项。"
+    },
+    {
+      "id": "multi",
+      "name": "多项选择题",
+      "short": "多选",
+      "points": 3,
+      "rule": "每题有两个或两个以上正确选项；多选、少选、错选均不得分。"
+    },
+    {
+      "id": "judge",
+      "name": "判断题",
+      "short": "判断",
+      "points": 1,
+      "rule": "判断表述是否正确，选择“正确”或“错误”。"
+    }
+  ],
+  "exam": {
+    "name": "全真模拟考试",
+    "questionCount": 60,
+    "totalScore": 100,
+    "suggestedMinutes": 90,
+    "passScore": 60
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "导论",
+      "short": "导论",
+      "title": "马克思主义中国化时代化的历史进程与理论成果",
+      "summary": "从命题提出到理论成果，先搭起本课程的总论框架。",
+      "weight": 3,
+      "blueprint": {
+        "single": 1,
+        "multi": 0,
+        "judge": 1
+      },
+      "accent": "#b07838"
+    },
+    {
+      "id": "m1",
+      "label": "第一章",
+      "short": "第一章",
+      "title": "毛泽东思想及其历史地位",
+      "summary": "历史条件、发展进程、主要内容、活的灵魂与历史地位。",
+      "weight": 14,
+      "blueprint": {
+        "single": 3,
+        "multi": 1,
+        "judge": 5
+      },
+      "accent": "#a33127"
+    },
+    {
+      "id": "m2",
+      "label": "第二章",
+      "short": "第二章",
+      "title": "新民主主义革命理论",
+      "summary": "总路线、基本纲领、革命道路与三大法宝。",
+      "weight": 17,
+      "blueprint": {
+        "single": 3,
+        "multi": 2,
+        "judge": 5
+      },
+      "accent": "#ca6b2e"
+    },
+    {
+      "id": "m3",
+      "label": "第三章",
+      "short": "第三章",
+      "title": "社会主义改造理论",
+      "summary": "过渡时期总路线、三大改造道路和历史经验。",
+      "weight": 11,
+      "blueprint": {
+        "single": 2,
+        "multi": 1,
+        "judge": 4
+      },
+      "accent": "#a34e6d"
+    },
+    {
+      "id": "m4",
+      "label": "第四章",
+      "short": "第四章",
+      "title": "社会主义建设道路初步探索的理论成果",
+      "summary": "《论十大关系》、两类矛盾学说与初步探索的经验。",
+      "weight": 10,
+      "blueprint": {
+        "single": 2,
+        "multi": 1,
+        "judge": 3
+      },
+      "accent": "#527a6a"
+    },
+    {
+      "id": "ch5",
+      "label": "第五章",
+      "short": "第五章",
+      "title": "中国特色社会主义理论体系的形成发展",
+      "summary": "时代条件、历史进程与理论体系的构成，理解中国特色社会主义理论体系如何形成发展。",
+      "weight": 8,
+      "blueprint": {
+        "single": 1,
+        "multi": 1,
+        "judge": 3
+      },
+      "accent": "#4f6a8a"
+    },
+    {
+      "id": "ch6",
+      "label": "第六章",
+      "short": "第六章",
+      "title": "邓小平理论",
+      "summary": "解放思想、实事求是；社会主义本质、初级阶段、改革开放与“三步走”战略。",
+      "weight": 18,
+      "blueprint": {
+        "single": 4,
+        "multi": 2,
+        "judge": 4
+      },
+      "accent": "#9a6b2f"
+    },
+    {
+      "id": "ch7",
+      "label": "第七章",
+      "short": "第七章",
+      "title": "“三个代表”重要思想",
+      "summary": "核心观点、主要内容与历史地位，创造性回答建设什么样的党、怎样建设党。",
+      "weight": 9,
+      "blueprint": {
+        "single": 2,
+        "multi": 1,
+        "judge": 2
+      },
+      "accent": "#9b3e51"
+    },
+    {
+      "id": "ch8",
+      "label": "第八章",
+      "short": "第八章",
+      "title": "科学发展观",
+      "summary": "第一要义、核心立场、基本要求、根本方法，以及新世纪新阶段的发展理论。",
+      "weight": 10,
+      "blueprint": {
+        "single": 2,
+        "multi": 1,
+        "judge": 3
+      },
+      "accent": "#4c7c5a"
+    }
+  ]
+}

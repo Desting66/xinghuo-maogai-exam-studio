@@ -1,0 +1,15 @@
+{
+  "name": "xinghuo-maogai-exam-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "星火研习室：毛泽东思想和中国特色社会主义理论体系概论（2023年版）习题网站与开放习题 API（零依赖 Node.js）",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test tests/data.test.mjs tests/api.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
