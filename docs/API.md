@@ -7,6 +7,8 @@
 - **OpenAPI 3.0 规范**：`/openapi.json`、`/api/openapi.json`
 - **在线调试页**：<http://127.0.0.1:4173/#/api>
 
+> **在线预览说明**：<https://desting66.github.io/xinghuo-maogai-exam-studio/> 托管在 GitHub Pages 上，只能提供静态文件。在线版用浏览器内的本地引擎模拟下面的接口（抽题、判分、组卷、交卷），响应数据格式与 Node.js 版一致；本文档中的 `curl` 示例、HTTP 状态码与 CORS 说明均针对克隆仓库后运行 `npm start` 启动的 Node.js REST 服务。
+
 > `GET /api/questions` 默认返回答案与解析。制作练习或考试时，建议传入 `includeAnswer=false`，再使用 `POST /api/grade` 由服务端判分。
 
 ## 快速开始

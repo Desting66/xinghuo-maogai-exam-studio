@@ -2,6 +2,8 @@
 
 一个依据高等教育出版社《毛泽东思想和中国特色社会主义理论体系概论（2023年版）》整理的习题研习网站：**9 个研习模块、300 道原创习题、60 题全真模考、即时解析、错题本、学习报告、考点速览**，并提供一套可直接接入其他应用的 **REST 习题接口**。
 
+**在线预览（GitHub Pages）**：<https://desting66.github.io/xinghuo-maogai-exam-studio/>
+
 视觉与信息架构参考了[习概研习室](https://desting66.github.io/xigai-exam-studio/)的克制的学术编辑风格；品牌、文案、题库、代码与数据均为本项目独立准备。
 
 ![星火研习室首页](docs/preview-home.png)
@@ -25,9 +27,10 @@
 - **学习报告**：展示模考成绩轨迹、题型正确率、模块掌握度、最近学习记录，并给出优先复习建议；支持导出 JSON 备份、清空本地记录。
 - **考点速览**：九个研习模块的核心要点、关键词、引文与备考提示，可一键带着专题去练习。
 - **习题接口**：按模块 / 题型取题、服务端判分、按蓝图随机组卷、交卷判分；有在线调试面板与 OpenAPI 3.0 描述文件。
+- **在线预览**：GitHub Pages 版本是纯静态站点，内置同一份题库与浏览器内判分引擎，抽题、判分、组卷、交卷都在本机完成；Node.js REST 接口仍可本地启动。
 - **本地优先**：学习记录只保存在当前浏览器 `localStorage`，不需要账号，也不上传个人作答记录。
 - **响应式**：适配桌面与手机；已在 1440px 桌面与 390px 手机宽度实际验收，无横向溢出。
-- **零依赖**：纯 Node.js 内置模块 + 原生 HTML/CSS/JS，无需安装依赖、无需构建。
+- **零依赖**：纯 Node.js 内置模块 + 原生 HTML/CSS/JS，无需安装依赖；GitHub Pages 发布脚本也只使用 Node.js 内置模块。
 
 ## 题库与蓝图
 
@@ -72,15 +75,26 @@ npm start
 - 监听局域网：`HOST=0.0.0.0 node server.mjs`（PowerShell：`$env:HOST='0.0.0.0'; node server.mjs`）。
 - 不需要 `npm install`。首页、样式、脚本和题库都通过 Node 服务提供；直接双击 `index.html` 无法访问习题 API。
 
+### GitHub Pages 在线版
+
+推送到 `main` 后，[GitHub Actions 工作流](.github/workflows/pages.yml) 会自动运行测试、构建纯静态站点并部署到 **<https://desting66.github.io/xinghuo-maogai-exam-studio/>**。
+
+GitHub Pages 只能托管静态文件，不能运行 `server.mjs`。因此在线版由 `public/assets/quiz-local-api.js` 在浏览器内完成抽题、判分、组卷、交卷与结果回查，数据格式与 Node 版 REST API 保持一致；题库、课程元数据、考点速览与 OpenAPI 描述由构建脚本内嵌为 `assets/quiz-data.js`。在线版的试卷会话与判分结果保存在当前浏览器的 `localStorage`（24 小时有效），不会上传到服务器。Node.js 服务不受影响，仍提供 `docs/API.md` 中的完整 REST 接口。
+
+```bash
+# 本地生成与线上相同的静态产物（输出到 dist/，已被 .gitignore 忽略）
+npm run build:pages
+```
+
 ### 测试
 
 ```bash
 npm test
 # 或
-node --test tests/data.test.mjs tests/api.test.mjs
+node --test tests/data.test.mjs tests/api.test.mjs tests/local-api.test.mjs
 ```
 
-测试覆盖：题库数量与分布、题干/选项/答案合法性、蓝图题量与分值、元数据、取题筛选、答案隐藏、随机种子、服务端判分、组卷复现、满分与空卷交卷、结果回查、OpenAPI 可访问性。当前 8 项测试全部通过。
+测试覆盖：题库数量与分布、题干/选项/答案合法性、蓝图题量与分值、元数据、取题筛选、答案隐藏、随机种子、服务端判分、组卷复现、满分与空卷交卷、结果回查、OpenAPI 可访问性；以及浏览器内本地引擎与 Node API 的一致性、刷新后的试卷会话持久化、GitHub Pages 构建产物完整性。当前 13 项测试全部通过。
 
 ## 习题 API
 
@@ -155,7 +169,12 @@ curl -X POST "http://127.0.0.1:4173/api/exams" \
 │   ├── favicon.svg
 │   └── assets/
 │       ├── styles.css
-│       └── app.js
+│       ├── app.js
+│       └── quiz-local-api.js   GitHub Pages 在线版的浏览器内题库引擎
+├── scripts/
+│   └── build-pages.mjs        生成 dist/ 纯静态站点（内嵌题库）
+├── .github/workflows/
+│   └── pages.yml              GitHub Pages 自动部署工作流
 ├── docs/
 │   ├── API.md
 │   ├── openapi.json
@@ -163,7 +182,8 @@ curl -X POST "http://127.0.0.1:4173/api/exams" \
 │   └── preview-mobile.png
 └── tests/
     ├── data.test.mjs
-    └── api.test.mjs
+    ├── api.test.mjs
+    └── local-api.test.mjs
 ```
 
 ## 站点页面
@@ -208,7 +228,7 @@ curl -X POST "http://127.0.0.1:4173/api/exams" \
 
 本次交付已实际执行：
 
-- 数据与 API 自动化测试：8 项全部通过。
+- 数据与 API 自动化测试：8 项全部通过；新增本地引擎一致性、会话持久化与 Pages 构建测试 5 项，共 13 项全部通过。
 - 真实浏览器流程（此前完整回归）：首页 → 随机组卷 → 60 题全部作答 → 交卷 100 分 → 成绩报告与逐题解析 → 章节练习判分；还验证了错题本、学习报告、接口文档与在线抽题。
 - 桌面（1440×1050）与手机（390×844）视觉检查；两个宽度下 `scrollWidth === innerWidth`，无横向溢出。
 - 浏览器控制台：0 个脚本异常、0 个 console error。
@@ -219,4 +239,4 @@ curl -X POST "http://127.0.0.1:4173/api/exams" \
 - 本项目是个人学习复习工具，不是任课教师发布的原题、押题卷或学校官方系统；正式考试请以正版教材、教师要求和最新权威文件为准。
 - 题库与解析为原创整理，按高校思政课《毛泽东思想和中国特色社会主义理论体系概论》（2023 年版）导论与第一至第八章的通行表述校对；不代表官方答案。
 - 所有作答记录只保存在浏览器本地。清理浏览器数据或更换设备会丢失记录，建议在“学习报告”页导出备份。
-- 试卷会话与判分结果保存在内存中，24 小时后过期。重新启动服务后，已生成的试卷需要重新组卷。
+- Node.js 版的试卷会话与判分结果保存在内存中，24 小时后过期；重新启动服务后，已生成的试卷需要重新组卷。GitHub Pages 在线版则保存在当前浏览器的 `localStorage` 中，清除浏览器数据会同时清除这些记录。

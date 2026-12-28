@@ -7,6 +7,9 @@
 
   const mainEl = document.getElementById("main-content");
   const DEFAULT_STORAGE_KEY = "xinghuo-maogai-study-v1";
+  // GitHub Pages 在线版会先加载 quiz-data.js 与 quiz-local-api.js，由浏览器内引擎响应题库请求；
+  // 本地 Node.js 服务（npm start）没有这个对象，仍走真实的 /api REST 接口。
+  const embeddedApi = window.__XINGHUO_LOCAL_API__ || null;
 
   const state = { meta: null, review: null, reviewError: null, online: false };
   let store = null;
@@ -147,14 +150,31 @@
     const node = document.getElementById("apiStatus");
     const text = document.getElementById("apiStatusText");
     if (!node || !text) return;
+    const local = Boolean(embeddedApi);
     node.classList.toggle("is-offline", mode === "offline");
     node.classList.toggle("is-loading", mode === "loading");
-    text.textContent = mode === "online" ? "题库 API 已连接" : mode === "loading" ? "连接中" : "题库 API 未连接";
+    node.title = local ? "本地题库加载状态" : "题库接口连接状态";
+    text.textContent = mode === "online"
+      ? (local ? "本地题库已就绪" : "题库 API 已连接")
+      : mode === "loading"
+        ? (local ? "正在加载题库" : "连接中")
+        : (local ? "本地题库未加载" : "题库 API 未连接");
   }
 
   async function apiRequest(endpoint, options = {}) {
     const method = options.method || "GET";
     const hasBody = options.body !== undefined;
+    if (embeddedApi) {
+      try {
+        const payload = await embeddedApi.request(endpoint, { method, body: hasBody ? options.body : undefined });
+        setApiStatus("online");
+        state.online = true;
+        return payload;
+      } catch (error) {
+        if (!error.status || error.status >= 500) setApiStatus("offline");
+        throw error;
+      }
+    }
     let response;
     try {
       response = await fetch(`/api${endpoint}`, {
@@ -836,14 +856,21 @@
         <div class="api-callout-copy">
           <span class="eyebrow">OPEN QUIZ API</span>
           <h2>题库，也可以接入你的应用。</h2>
-          <p>开放的 JSON 习题接口：按模块、题型随机抽题，提交作答后由服务端判分；还可以创建按蓝图组卷的 60 题模拟试卷。</p>
+          <p>${embeddedApi
+            ? "当前在线预览为纯静态站点：题库与判分都在浏览器中运行，学习记录只保存在本机。仓库另附零依赖 Node.js REST 习题接口与 OpenAPI 文档，克隆后运行 npm start 即可调用。"
+            : "开放的 JSON 习题接口：按模块、题型随机抽题，提交作答后由服务端判分；还可以创建按蓝图组卷的 60 题模拟试卷。"}</p>
           <a class="btn btn-ghost" href="#/api">${icon("api")} 查看接口文档 ${icon("arrow-right")}</a>
         </div>
         <div class="api-terminal" aria-hidden="true">
-          <span class="api-terminal-line"><span class="prompt">$</span>curl "/api/questions?chapter=m2&amp;limit=5"</span>
+          ${embeddedApi
+            ? `<span class="api-terminal-line"><span class="prompt">›</span>node server.mjs  # Node.js 版 REST API</span>
+          <span class="api-terminal-line"><span class="dim">#</span> 浏览器内本地引擎已在运行</span>
+          <span class="api-terminal-line"><span class="prompt">›</span>npm start</span>
+          <span class="api-terminal-line"><span class="dim">#</span> 在线版：抽题、判分、组卷均在本机完成</span>`
+            : `<span class="api-terminal-line"><span class="prompt">$</span>curl "/api/questions?chapter=m2&amp;limit=5"</span>
           <span class="api-terminal-line"><span class="dim">#</span> 返回题干、选项、答案与解析</span>
           <span class="api-terminal-line"><span class="prompt">$</span>curl -X POST "/api/exams"</span>
-          <span class="api-terminal-line"><span class="dim">#</span> 按蓝图随机组卷，交卷后统一判分</span>
+          <span class="api-terminal-line"><span class="dim">#</span> 按蓝图随机组卷，交卷后统一判分</span>`}
         </div>
       </section>
     </div>`;
@@ -1701,19 +1728,45 @@
 
   function renderApi() {
     const origin = window.location.origin;
-    const apiBase = `${origin}/api`;
-    const curlQuestions = `curl "${origin}/api/questions?chapter=m2&type=single&limit=3&random=true&includeAnswer=false"`;
+    const localPreview = Boolean(embeddedApi);
+    const apiBase = localPreview ? "http://127.0.0.1:4173/api" : `${origin}/api`;
+    const curlQuestions = `curl "${apiBase}/questions?chapter=m2&type=single&limit=3&random=true&includeAnswer=false"`;
     const curlGrade = `curl -X POST "${apiBase}/grade" \\
   -H "Content-Type: application/json" \\
   -d '{"items":[{"questionId":"m2-s06","selected":[0]}]}'`;
     const curlExam = `curl -X POST "${apiBase}/exams" -H "Content-Type: application/json" -d '{}'`;
+    const apiDescription = localPreview
+      ? "当前页面是 GitHub Pages 纯静态在线版：题库内置在浏览器中，页面里的抽题、判分、组卷与交卷均由本地引擎即时完成，不会上传作答。仓库同时附带零依赖 Node.js 服务，克隆后运行 npm start 即可获得完整的 REST 习题接口（下面的 curl 示例与 OpenAPI 文档均针对该服务）。"
+      : "一套可以直接接入刷题应用、小程序或教学平台的 JSON 习题接口。无需密钥，所有接口支持跨域（CORS）。";
+    const apiBadge = `${icon("api")} ${localPreview ? "纯静态 · 本地引擎" : "REST · JSON · CORS"}`;
+    const baseUrlLabel = localPreview ? "运行方式" : "Base URL";
+    const baseUrlCard = localPreview
+      ? `<strong>浏览器内本地引擎</strong><code>题库内置 · 无需后端</code>`
+      : `<strong>${esc(origin)}<code style="display:inline">/api</code></strong>`;
+    const quickstartNote = localPreview
+      ? "以下 curl 示例针对仓库自带的 Node.js 服务：在项目目录运行 npm start 后即可直接复制执行。GitHub Pages 只能托管静态文件，不能直接响应这些 REST 请求；右侧的「在线试一试」按钮由浏览器内本地引擎响应。"
+      : "下面的请求可以直接复制运行。抽取练习时，建议用 <code>includeAnswer=false</code> 隐藏答案，再通过 <code>POST /api/grade</code> 交给服务端判分。";
+    const playgroundIntro = localPreview
+      ? "点击按钮调用内置本地引擎，响应格式与 Node.js 版 API 一致，结果会显示在下面。"
+      : "点击按钮发出真实请求，响应会显示在下面。";
+    const playgroundFootnote = localPreview
+      ? "“创建试卷”会占用一个 60 题会话；本地引擎的试卷会话与判分结果保存在当前浏览器中，24 小时内有效。"
+      : "“创建试卷”会占用一个 60 题会话；返回的题目不含答案。";
+    const sessionNote = localPreview
+      ? "在线预览版中，组卷会话与判分结果保存在当前浏览器的本地存储里（24 小时内有效，清除浏览器数据会丢失）；Node.js 版则保存在服务进程内。"
+      : "组卷会话保存在当前服务进程内，24 小时内有效；服务重启后需要重新组卷。";
+    const apiLinksHtml = localPreview
+      ? `<a href="openapi.json" target="_blank" rel="noopener">${icon("external")} OpenAPI 规范</a>`
+      : `<a href="openapi.json" target="_blank" rel="noopener">${icon("external")} OpenAPI 规范</a>
+              <a href="/api/health" target="_blank" rel="noopener">${icon("target")} 健康检查</a>
+              <a href="/api/meta" target="_blank" rel="noopener">${icon("database")} 元数据</a>`;
     const endpoints = [
       ["GET", "/api/health", "服务状态、版本与题库数量"],
       ["GET", "/api/meta", "课程信息、模块、题型、蓝图与题库统计"],
       ["GET", "/api/chapters", "九个研习模块及其可抽题量"],
       ["GET", "/api/questions", "按模块、题型、题量检索或随机抽题"],
       ["GET", "/api/questions/:id", "按题目 ID 获取单题"],
-      ["POST", "/api/grade", "提交作答，服务端逐题判分并返回解析"],
+      ["POST", "/api/grade", "提交作答，逐题判分并返回解析"],
       ["POST", "/api/exams", "按考试蓝图随机生成 60 题试卷（不含答案）"],
       ["GET", "/api/exams/:id", "重新取得尚未过期的试卷"],
       ["POST", "/api/exams/:id/submit", "交卷判分，返回成绩、题型/模块统计与逐题解析"],
@@ -1734,9 +1787,9 @@
     ];
 
     return `<div class="container api-page">
-      ${pageHeading("QUIZ API", "习题接口", "一套可以直接接入刷题应用、小程序或教学平台的 JSON 习题接口。无需密钥，所有接口支持跨域（CORS）。", `${icon("api")} REST · JSON · CORS`)}
+      ${pageHeading("QUIZ API", "习题接口", apiDescription, apiBadge)}
       <div class="api-overview-grid">
-        <div class="api-info-card"><span>${icon("external")} Base URL</span><strong>${esc(origin)}<code style="display:inline">/api</code></strong></div>
+        <div class="api-info-card"><span>${icon("external")} ${baseUrlLabel}</span>${baseUrlCard}</div>
         <div class="api-info-card"><span>${icon("database")} 题库规模</span><strong>${state.meta.stats.questionCount} 道习题</strong><code>${state.meta.stats.chapterCount} 个模块 · 3 种题型 · 60 题模考蓝图</code></div>
         <div class="api-info-card"><span>${icon("shield")} 调用约定</span><strong>开放 · 无需鉴权</strong><code>一次最多 200 题 · 试卷会话 24 小时有效</code></div>
       </div>
@@ -1745,7 +1798,7 @@
         <div class="api-main">
           <section class="api-section">
             <h2>${icon("zap")} 快速开始</h2>
-            <p>下面的请求可以直接复制运行。抽取练习时，建议用 <code>includeAnswer=false</code> 隐藏答案，再通过 <code>POST /api/grade</code> 交给服务端判分。</p>
+            <p>${quickstartNote}</p>
             <h3>1 · 随机抽取 3 道单选题（不返回答案）</h3>
             ${codeBlock(curlQuestions, "curl · 取题")}
             <h3>2 · 提交作答并判分</h3>
@@ -1783,7 +1836,7 @@
             <div class="api-steps">
               <div class="api-step"><span class="how-num">1</span><div><h3>作答格式</h3><p><code>selected</code> 推荐使用从 0 开始的选项下标数组，如 <code>[0, 2]</code>；也接受字母 <code>["A", "C"]</code> 或 <code>"A,C"</code>。多选题必须与正确答案完全一致才得分。</p></div></div>
               <div class="api-step"><span class="how-num">2</span><div><h3>判分与准确率</h3><p><code>accuracy</code> 为 0–100 的百分数（保留一位小数）。<code>score</code> 按题型分值累计：单选 2 分、多选 3 分、判断 1 分；<code>/api/grade</code> 的分数仅供练习参考。</p></div></div>
-              <div class="api-step"><span class="how-num">3</span><div><h3>试卷会话</h3><p><code>POST /api/exams</code> 返回的试卷不包含答案。组卷会话保存在当前服务进程内，24 小时内有效；服务重启后需要重新组卷。</p></div></div>
+              <div class="api-step"><span class="how-num">3</span><div><h3>试卷会话</h3><p><code>POST /api/exams</code> 返回的试卷不包含答案。${sessionNote}</p></div></div>
               <div class="api-step"><span class="how-num">4</span><div><h3>统一错误结构</h3><p>成功响应使用 <code>data</code>；失败响应为 <code>{"error":{"code":"…","message":"…"}}</code>，并配合 400 / 404 / 405 等 HTTP 状态码。</p></div></div>
             </div>
           </section>
@@ -1792,7 +1845,7 @@
         <aside class="api-side">
           <div class="panel playground">
             <h2>${icon("play")} 在线试一试</h2>
-            <p>点击按钮发出真实请求，响应会显示在下面。</p>
+            <p>${playgroundIntro}</p>
             <div class="playground-actions">
               <button type="button" class="btn btn-outline" data-action="api-try" data-kind="health">健康检查</button>
               <button type="button" class="btn btn-outline" data-action="api-try" data-kind="meta">课程元数据</button>
@@ -1801,7 +1854,7 @@
               <button type="button" class="btn btn-outline" data-action="api-try" data-kind="exam">创建试卷</button>
             </div>
             <pre class="playground-output" id="apiOutput">// 点击上方按钮，看看接口返回了什么。</pre>
-            <p class="playground-note">“创建试卷”会占用一个 60 题会话；返回的题目不含答案。</p>
+            <p class="playground-note">${playgroundFootnote}</p>
           </div>
 
           <section class="api-section">
@@ -1813,9 +1866,7 @@
               <li><strong>跨域：</strong>已允许 <code>*</code> 来源与 <code>Content-Type</code> 请求头，可从其他页面直接调用。</li>
             </ul>
             <div class="api-links">
-              <a href="/openapi.json" target="_blank" rel="noopener">${icon("external")} OpenAPI 规范</a>
-              <a href="/api/health" target="_blank" rel="noopener">${icon("target")} 健康检查</a>
-              <a href="/api/meta" target="_blank" rel="noopener">${icon("database")} 元数据</a>
+              ${apiLinksHtml}
             </div>
           </section>
 
@@ -1825,7 +1876,7 @@
               ${state.meta.types.map((type) => `<li><strong>${esc(type.name)}：</strong>${blueprintCount(type.id)} 题 × ${type.points} 分 = ${blueprintCount(type.id) * type.points} 分</li>`).join("")}
               <li><strong>合计：</strong>${state.meta.exam.questionCount} 题，${state.meta.exam.totalScore} 分；按模块权重分布。</li>
             </ul>
-            <p class="playground-note" style="margin-top:11px">更多字段见 <a class="text-link" href="/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0 描述文件</a>。</p>
+            <p class="playground-note" style="margin-top:11px">更多字段见 <a class="text-link" href="openapi.json" target="_blank" rel="noopener">OpenAPI 3.0 描述文件</a>。</p>
           </section>
         </aside>
       </div>
@@ -1833,16 +1884,17 @@
   }
 
   function renderStateError() {
+    const localPreview = Boolean(embeddedApi);
     return `<div class="container state-page">
       <div class="state-card">
         <div class="state-icon">${icon("alert")}</div>
         <h1>题库还没有连上</h1>
-        <p>${esc(bootError || "课程数据加载失败")}。请确认习题服务正在运行，然后重新连接。</p>
+        <p>${esc(bootError || "课程数据加载失败")}。${localPreview ? "请刷新页面重试。" : "请确认习题服务正在运行，然后重新连接。"}</p>
         <div class="state-actions">
           <button type="button" class="btn btn-primary" data-action="retry-boot">${icon("refresh")} 重新连接</button>
-          <a class="btn btn-outline" href="/api/health" target="_blank" rel="noopener">检查 /api/health</a>
+          ${localPreview ? "" : `<a class="btn btn-outline" href="/api/health" target="_blank" rel="noopener">检查 /api/health</a>`}
         </div>
-        <div class="code-hint">node server.mjs</div>
+        ${localPreview ? "" : `<div class="code-hint">node server.mjs</div>`}
       </div>
     </div>`;
   }
@@ -2286,7 +2338,7 @@
       updateWrongBadge();
       setBusy(button, false);
       renderRoute({ scroll: false });
-      if (bootError) showToast("仍然无法连接，请确认服务正在运行", "error");
+      if (bootError) showToast(embeddedApi ? "题库仍未加载成功，请刷新页面重试" : "仍然无法连接，请确认服务正在运行", "error");
     },
     "start-exam": async (button) => { await startExamFlow(button); },
     "resume-exam": () => { go("#/exam"); },
@@ -2587,7 +2639,7 @@
 
   // 供调试与接口自检使用（不暴露写操作）
   window.__XINGHUO__ = {
-    get apiBase() { return `${window.location.origin}/api`; },
+    get apiBase() { return embeddedApi ? "local://quiz-api" : `${window.location.origin}/api`; },
     get route() { return currentRoute; }
   };
 })();
