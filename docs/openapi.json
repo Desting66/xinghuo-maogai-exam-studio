@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "星火研习室 · 毛泽东思想和中国特色社会主义理论体系概论习题 API",
+    "title": "毛研社 · 毛泽东思想和中国特色社会主义理论体系概论习题 API",
     "version": "1.0.0",
-    "description": "毛泽东思想和中国特色社会主义理论体系概论（2023年版）习题与模拟考试接口。提供 9 个研习模块、1114 道习题（389 单选、494 多选、231 判断），支持按模块与题型随机抽题、服务端判分、按蓝图随机组卷，以及交卷后的逐题解析与统计。所有接口无需鉴权，开放 CORS。"
+    "description": "毛泽东思想和中国特色社会主义理论体系概论（2023年版）习题与模拟考试接口。提供 10 个研习模块、1144 道习题（404 单选、499 多选、241 判断），支持按模块与题型随机抽题、服务端判分、按蓝图随机组卷，以及交卷后的逐题解析与统计。所有接口无需鉴权，开放 CORS。"
   },
   "servers": [
     {
@@ -12,16 +12,33 @@
     }
   ],
   "tags": [
-    { "name": "系统", "description": "服务状态与课程元数据" },
-    { "name": "习题", "description": "题库检索与随机抽题" },
-    { "name": "判分", "description": "服务端判分" },
-    { "name": "考试", "description": "随机组卷、交卷与成绩" },
-    { "name": "拓展", "description": "考点速览与接口文档" }
+    {
+      "name": "系统",
+      "description": "服务状态与课程元数据"
+    },
+    {
+      "name": "习题",
+      "description": "题库检索与随机抽题"
+    },
+    {
+      "name": "判分",
+      "description": "服务端判分"
+    },
+    {
+      "name": "考试",
+      "description": "随机组卷、交卷与成绩"
+    },
+    {
+      "name": "拓展",
+      "description": "考点速览与接口文档"
+    }
   ],
   "paths": {
     "/api": {
       "get": {
-        "tags": ["系统"],
+        "tags": [
+          "系统"
+        ],
         "summary": "接口入口",
         "description": "返回服务名称、版本文档地址与常用接口路径。",
         "responses": {
@@ -29,7 +46,10 @@
             "description": "接口入口信息",
             "content": {
               "application/json": {
-                "schema": { "type": "object", "additionalProperties": true }
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
               }
             }
           }
@@ -38,7 +58,9 @@
     },
     "/api/health": {
       "get": {
-        "tags": ["系统"],
+        "tags": [
+          "系统"
+        ],
         "summary": "健康检查",
         "responses": {
           "200": {
@@ -47,18 +69,41 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["data"],
+                  "required": [
+                    "data"
+                  ],
                   "properties": {
                     "data": {
                       "type": "object",
                       "properties": {
-                        "status": { "type": "string", "example": "ok" },
-                        "service": { "type": "string", "example": "xinghuo-maogai-api" },
-                        "version": { "type": "string", "example": "1.0.0" },
-                        "course": { "type": "string", "example": "毛泽东思想和中国特色社会主义理论体系概论" },
-                        "questionCount": { "type": "integer", "example": 1114 },
-                        "uptimeSeconds": { "type": "integer", "example": 42 },
-                        "time": { "type": "string", "format": "date-time" }
+                        "status": {
+                          "type": "string",
+                          "example": "ok"
+                        },
+                        "service": {
+                          "type": "string",
+                          "example": "xinghuo-maogai-api"
+                        },
+                        "version": {
+                          "type": "string",
+                          "example": "1.0.0"
+                        },
+                        "course": {
+                          "type": "string",
+                          "example": "毛泽东思想和中国特色社会主义理论体系概论"
+                        },
+                        "questionCount": {
+                          "type": "integer",
+                          "example": 1144
+                        },
+                        "uptimeSeconds": {
+                          "type": "integer",
+                          "example": 42
+                        },
+                        "time": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
                       }
                     }
                   }
@@ -71,9 +116,11 @@
     },
     "/api/meta": {
       "get": {
-        "tags": ["系统"],
+        "tags": [
+          "系统"
+        ],
         "summary": "课程元数据与组卷蓝图",
-        "description": "返回课程信息、题型分值、考试设置、九个模块的权重、题库数量与模拟考试蓝图。",
+        "description": "返回课程信息、题型分值、考试设置、十个模块的权重、题库数量与模拟考试蓝图。",
         "responses": {
           "200": {
             "description": "课程元数据",
@@ -85,14 +132,38 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "name": { "type": "string" },
-                        "version": { "type": "string" },
-                        "storageKey": { "type": "string" },
-                        "course": { "type": "object", "additionalProperties": true },
-                        "types": { "type": "array", "items": { "$ref": "#/components/schemas/QuestionType" } },
-                        "exam": { "$ref": "#/components/schemas/ExamSettings" },
-                        "chapters": { "type": "array", "items": { "$ref": "#/components/schemas/Chapter" } },
-                        "stats": { "type": "object", "additionalProperties": true }
+                        "name": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "string"
+                        },
+                        "storageKey": {
+                          "type": "string"
+                        },
+                        "course": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "types": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/QuestionType"
+                          }
+                        },
+                        "exam": {
+                          "$ref": "#/components/schemas/ExamSettings"
+                        },
+                        "chapters": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Chapter"
+                          }
+                        },
+                        "stats": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
                       }
                     }
                   }
@@ -105,9 +176,11 @@
     },
     "/api/chapters": {
       "get": {
-        "tags": ["系统"],
+        "tags": [
+          "系统"
+        ],
         "summary": "模块列表",
-        "description": "返回九个研习模块，含权重、题库数量与模考抽取数量。",
+        "description": "返回十个研习模块，含权重、题库数量与模考抽取数量。",
         "responses": {
           "200": {
             "description": "模块列表",
@@ -116,7 +189,12 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/Chapter" } }
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Chapter"
+                      }
+                    }
                   }
                 }
               }
@@ -127,19 +205,91 @@
     },
     "/api/questions": {
       "get": {
-        "tags": ["习题"],
+        "tags": [
+          "习题"
+        ],
         "summary": "检索或随机抽取习题",
         "description": "可按模块、题型、题目 ID 和关键词筛选。默认返回答案与解析；使用 includeAnswer=false 可以取得不含答案的练习题目，再用 POST /api/grade 判分。",
         "parameters": [
-          { "name": "chapter", "in": "query", "schema": { "type": "string" }, "description": "模块 id，多个用英文逗号分隔：intro、m1、m2、m3、m4、ch5、ch6、ch7、ch8。" },
-          { "name": "type", "in": "query", "schema": { "type": "string" }, "description": "题型：single、multi、judge；多个用英文逗号分隔。" },
-          { "name": "ids", "in": "query", "schema": { "type": "string" }, "description": "按题目 id 精确筛选，多个用英文逗号分隔，最多 200 题。" },
-          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "在题干、选项、标签和出处中搜索关键词。" },
-          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200, "default": 20 }, "description": "返回数量，默认 20，最大 200。" },
-          { "name": "offset", "in": "query", "schema": { "type": "integer", "minimum": 0, "default": 0 }, "description": "分页偏移。" },
-          { "name": "random", "in": "query", "schema": { "type": "boolean", "default": false }, "description": "是否先在筛选结果中随机打乱，再按 limit/offset 截取。" },
-          { "name": "seed", "in": "query", "schema": { "type": "string" }, "description": "配合 random 使用的随机种子；相同条件与种子可复现同一题序。" },
-          { "name": "includeAnswer", "in": "query", "schema": { "type": "boolean", "default": true }, "description": "设为 false 时移除 answer 与 explanation 字段。" }
+          {
+            "name": "chapter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "模块 id，多个用英文逗号分隔：intro、m1、m2、m3、m4、ch5、ch6、ch7、ch8。"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "题型：single、multi、judge；多个用英文逗号分隔。"
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "按题目 id 精确筛选，多个用英文逗号分隔，最多 200 题。"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "在题干、选项、标签和出处中搜索关键词。"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 20
+            },
+            "description": "返回数量，默认 20，最大 200。"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "分页偏移。"
+          },
+          {
+            "name": "random",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "是否先在筛选结果中随机打乱，再按 limit/offset 截取。"
+          },
+          {
+            "name": "seed",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "配合 random 使用的随机种子；相同条件与种子可复现同一题序。"
+          },
+          {
+            "name": "includeAnswer",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "description": "设为 false 时移除 answer 与 explanation 字段。"
+          }
         ],
         "responses": {
           "200": {
@@ -149,17 +299,36 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/Question" } },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Question"
+                      }
+                    },
                     "pagination": {
                       "type": "object",
                       "properties": {
-                        "total": { "type": "integer" },
-                        "limit": { "type": "integer" },
-                        "offset": { "type": "integer" },
-                        "returned": { "type": "integer" },
-                        "remaining": { "type": "integer" },
-                        "random": { "type": "boolean" },
-                        "includeAnswer": { "type": "boolean" }
+                        "total": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "returned": {
+                          "type": "integer"
+                        },
+                        "remaining": {
+                          "type": "integer"
+                        },
+                        "random": {
+                          "type": "boolean"
+                        },
+                        "includeAnswer": {
+                          "type": "boolean"
+                        }
                       }
                     }
                   }
@@ -167,17 +336,37 @@
               }
             }
           },
-          "400": { "$ref": "#/components/responses/BadRequest" }
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
         }
       }
     },
     "/api/questions/{id}": {
       "get": {
-        "tags": ["习题"],
+        "tags": [
+          "习题"
+        ],
         "summary": "按 ID 获取单题",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "example": "m2-s06" },
-          { "name": "includeAnswer", "in": "query", "schema": { "type": "boolean", "default": true }, "description": "设为 false 时隐藏 answer 与 explanation。" }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "m2-s06"
+          },
+          {
+            "name": "includeAnswer",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "description": "设为 false 时隐藏 answer 与 explanation。"
+          }
         ],
         "responses": {
           "200": {
@@ -186,26 +375,45 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": { "data": { "$ref": "#/components/schemas/Question" } }
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Question"
+                    }
+                  }
                 }
               }
             }
           },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
         }
       }
     },
     "/api/grade": {
       "post": {
-        "tags": ["判分"],
+        "tags": [
+          "判分"
+        ],
         "summary": "提交作答并判分",
         "description": "一次可提交 1–200 道题的作答。selected 推荐使用从 0 开始的选项下标数组，也接受选项字母或逗号分隔字母；多选题必须完全一致才得分。",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/GradeRequest" },
-              "example": { "items": [{ "questionId": "m2-s06", "selected": [0] }] }
+              "schema": {
+                "$ref": "#/components/schemas/GradeRequest"
+              },
+              "example": {
+                "items": [
+                  {
+                    "questionId": "m2-s06",
+                    "selected": [
+                      0
+                    ]
+                  }
+                ]
+              }
             }
           }
         },
@@ -220,13 +428,31 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "total": { "type": "integer" },
-                        "answeredCount": { "type": "integer" },
-                        "correctCount": { "type": "integer" },
-                        "accuracy": { "type": "number", "description": "0–100 的百分数，保留一位小数。" },
-                        "score": { "type": "integer" },
-                        "maxScore": { "type": "integer" },
-                        "items": { "type": "array", "items": { "$ref": "#/components/schemas/QuestionResult" } }
+                        "total": {
+                          "type": "integer"
+                        },
+                        "answeredCount": {
+                          "type": "integer"
+                        },
+                        "correctCount": {
+                          "type": "integer"
+                        },
+                        "accuracy": {
+                          "type": "number",
+                          "description": "0–100 的百分数，保留一位小数。"
+                        },
+                        "score": {
+                          "type": "integer"
+                        },
+                        "maxScore": {
+                          "type": "integer"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/QuestionResult"
+                          }
+                        }
                       }
                     }
                   }
@@ -234,16 +460,22 @@
               }
             }
           },
-          "400": { "$ref": "#/components/responses/BadRequest" },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
         }
       }
     },
     "/api/exams": {
       "post": {
-        "tags": ["考试"],
+        "tags": [
+          "考试"
+        ],
         "summary": "随机组卷",
-        "description": "按课程蓝图生成 60 题、100 分试卷：20 道单选（每题 2 分）、10 道多选（每题 3 分）、30 道判断（每题 1 分）。响应不含答案与解析。试卷会话保存在当前服务进程内，24 小时内有效。",
+        "description": "按课程蓝图生成 66 题、100 分试卷：30 道单选（每题 1.5 分）、19 道多选（每题 2 分）、17 道判断（每题 1 分）。响应不含答案与解析。试卷会话保存在当前服务进程内，24 小时内有效。",
         "requestBody": {
           "required": false,
           "content": {
@@ -251,10 +483,15 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "seed": { "type": "string", "description": "可选随机种子；相同种子可在同一服务进程内复现相同试卷。" }
+                  "seed": {
+                    "type": "string",
+                    "description": "可选随机种子；相同种子可在同一服务进程内复现相同试卷。"
+                  }
                 }
               },
-              "example": { "seed": "2026-review-01" }
+              "example": {
+                "seed": "2026-review-01"
+              }
             }
           }
         },
@@ -265,7 +502,11 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": { "data": { "$ref": "#/components/schemas/Exam" } }
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Exam"
+                    }
+                  }
                 }
               }
             }
@@ -275,10 +516,19 @@
     },
     "/api/exams/{id}": {
       "get": {
-        "tags": ["考试"],
+        "tags": [
+          "考试"
+        ],
         "summary": "获取未过期的试卷",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -287,22 +537,37 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": { "data": { "$ref": "#/components/schemas/Exam" } }
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Exam"
+                    }
+                  }
                 }
               }
             }
           },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
         }
       }
     },
     "/api/exams/{id}/submit": {
       "post": {
-        "tags": ["考试"],
+        "tags": [
+          "考试"
+        ],
         "summary": "交卷并判分",
         "description": "answers 以题目 id 为键，值为选项下标数组。未作答的题按错误计分。响应含成绩、题型/模块统计和逐题解析。",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": false,
@@ -315,16 +580,25 @@
                     "type": "object",
                     "additionalProperties": {
                       "type": "array",
-                      "items": { "type": "integer", "minimum": 0 }
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
                     },
                     "description": "题目 id → 作答选项下标数组。"
                   },
-                  "durationSeconds": { "type": "integer", "minimum": 0, "description": "可选；不传时按试卷创建时间计算。" }
+                  "durationSeconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "可选；不传时按试卷创建时间计算。"
+                  }
                 }
               },
               "example": {
                 "answers": {
-                  "m2-s06": [0]
+                  "m2-s06": [
+                    0
+                  ]
                 },
                 "durationSeconds": 842
               }
@@ -338,21 +612,36 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": { "data": { "$ref": "#/components/schemas/ExamResult" } }
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ExamResult"
+                    }
+                  }
                 }
               }
             }
           },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
         }
       }
     },
     "/api/exams/{id}/result": {
       "get": {
-        "tags": ["考试"],
+        "tags": [
+          "考试"
+        ],
         "summary": "获取已提交试卷的判分结果",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -361,20 +650,28 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": { "data": { "$ref": "#/components/schemas/ExamResult" } }
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ExamResult"
+                    }
+                  }
                 }
               }
             }
           },
-          "404": { "$ref": "#/components/responses/NotFound" }
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
         }
       }
     },
     "/api/review": {
       "get": {
-        "tags": ["拓展"],
+        "tags": [
+          "拓展"
+        ],
         "summary": "考点速览数据",
-        "description": "返回九个研习模块的学习摘要：关键词、要点、引文与备考提示。",
+        "description": "返回十个研习模块的学习摘要：关键词、要点、引文与备考提示。",
         "responses": {
           "200": {
             "description": "考点速览",
@@ -386,8 +683,16 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "version": { "type": "string" },
-                        "modules": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+                        "version": {
+                          "type": "string"
+                        },
+                        "modules": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        }
                       }
                     }
                   }
@@ -400,12 +705,20 @@
     },
     "/openapi.json": {
       "get": {
-        "tags": ["拓展"],
+        "tags": [
+          "拓展"
+        ],
         "summary": "OpenAPI 3.0 描述文件",
         "responses": {
           "200": {
             "description": "本文件",
-            "content": { "application/json": { "schema": { "type": "object" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         }
       }
@@ -416,95 +729,258 @@
       "QuestionType": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "enum": ["single", "multi", "judge"] },
-          "name": { "type": "string", "example": "单项选择题" },
-          "short": { "type": "string", "example": "单选" },
-          "points": { "type": "integer", "example": 2 },
-          "rule": { "type": "string" }
+          "id": {
+            "type": "string",
+            "enum": [
+              "single",
+              "multi",
+              "judge"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "example": "单项选择题"
+          },
+          "short": {
+            "type": "string",
+            "example": "单选"
+          },
+          "points": {
+            "type": "number",
+            "example": 1.5
+          },
+          "rule": {
+            "type": "string"
+          }
         }
       },
       "ExamSettings": {
         "type": "object",
         "properties": {
-          "name": { "type": "string", "example": "全真模拟考试" },
-          "questionCount": { "type": "integer", "example": 60 },
-          "totalScore": { "type": "integer", "example": 100 },
-          "suggestedMinutes": { "type": "integer", "example": 90 },
-          "passScore": { "type": "integer", "example": 60 }
+          "name": {
+            "type": "string",
+            "example": "全真模拟考试"
+          },
+          "questionCount": {
+            "type": "integer",
+            "example": 66
+          },
+          "totalScore": {
+            "type": "integer",
+            "example": 100
+          },
+          "suggestedMinutes": {
+            "type": "integer",
+            "example": 45
+          },
+          "passScore": {
+            "type": "integer",
+            "example": 60
+          }
         }
       },
       "Chapter": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "example": "m2" },
-          "label": { "type": "string", "example": "第二章" },
-          "short": { "type": "string", "example": "第二章" },
-          "title": { "type": "string", "example": "新民主主义革命理论" },
-          "summary": { "type": "string" },
-          "weight": { "type": "integer", "example": 26 },
-          "accent": { "type": "string", "example": "#ca6b2e" },
+          "id": {
+            "type": "string",
+            "example": "m2"
+          },
+          "label": {
+            "type": "string",
+            "example": "第二章"
+          },
+          "short": {
+            "type": "string",
+            "example": "第二章"
+          },
+          "title": {
+            "type": "string",
+            "example": "新民主主义革命理论"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "example": 10.5
+          },
+          "accent": {
+            "type": "string",
+            "example": "#ca6b2e"
+          },
           "blueprint": {
             "type": "object",
             "properties": {
-              "single": { "type": "integer" },
-              "multi": { "type": "integer" },
-              "judge": { "type": "integer" }
+              "single": {
+                "type": "integer"
+              },
+              "multi": {
+                "type": "integer"
+              },
+              "judge": {
+                "type": "integer"
+              }
             }
           },
-          "blueprintTotal": { "type": "integer" },
+          "blueprintTotal": {
+            "type": "integer"
+          },
           "bankCounts": {
             "type": "object",
             "properties": {
-              "single": { "type": "integer" },
-              "multi": { "type": "integer" },
-              "judge": { "type": "integer" }
+              "single": {
+                "type": "integer"
+              },
+              "multi": {
+                "type": "integer"
+              },
+              "judge": {
+                "type": "integer"
+              }
             }
           },
-          "bankTotal": { "type": "integer", "example": 30 }
+          "bankTotal": {
+            "type": "integer",
+            "example": 52
+          }
         }
       },
       "Question": {
         "type": "object",
-        "required": ["id", "chapter", "type", "stem", "options"],
+        "required": [
+          "id",
+          "chapter",
+          "type",
+          "stem",
+          "options"
+        ],
         "properties": {
-          "id": { "type": "string", "example": "m2-s06" },
-          "chapter": { "type": "string", "example": "m2" },
-          "type": { "type": "string", "enum": ["single", "multi", "judge"] },
-          "stem": { "type": "string" },
-          "options": { "type": "array", "items": { "type": "string" } },
+          "id": {
+            "type": "string",
+            "example": "m2-s06"
+          },
+          "chapter": {
+            "type": "string",
+            "example": "m2"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "single",
+              "multi",
+              "judge"
+            ]
+          },
+          "stem": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "answer": {
             "type": "array",
-            "items": { "type": "integer" },
+            "items": {
+              "type": "integer"
+            },
             "description": "正确选项的 0 起始下标；includeAnswer=false 时该字段不存在。",
-            "example": [0]
+            "example": [
+              0
+            ]
           },
-          "explanation": { "type": "string", "description": "includeAnswer=false 时该字段不存在。" },
-          "source": { "type": "string", "example": "第二章 · 领导权" },
-          "tag": { "type": "string", "example": "领导权" }
+          "explanation": {
+            "type": "string",
+            "description": "includeAnswer=false 时该字段不存在。"
+          },
+          "source": {
+            "type": "string",
+            "example": "第二章 · 领导权"
+          },
+          "tag": {
+            "type": "string",
+            "example": "领导权"
+          }
         }
       },
       "QuestionResult": {
         "type": "object",
-        "required": ["questionId", "chapter", "type", "stem", "options", "answer", "selected", "correct"],
+        "required": [
+          "questionId",
+          "chapter",
+          "type",
+          "stem",
+          "options",
+          "answer",
+          "selected",
+          "correct"
+        ],
         "properties": {
-          "questionId": { "type": "string", "example": "m2-s06" },
-          "chapter": { "type": "string", "example": "m2" },
-          "type": { "type": "string", "enum": ["single", "multi", "judge"] },
-          "stem": { "type": "string" },
-          "options": { "type": "array", "items": { "type": "string" } },
-          "answer": { "type": "array", "items": { "type": "integer" } },
-          "explanation": { "type": "string" },
-          "source": { "type": "string" },
-          "tag": { "type": "string" },
-          "selected": { "type": "array", "items": { "type": "integer" } },
-          "correct": { "type": "boolean" },
-          "points": { "type": "integer" },
-          "awarded": { "type": "integer" }
+          "questionId": {
+            "type": "string",
+            "example": "m2-s06"
+          },
+          "chapter": {
+            "type": "string",
+            "example": "m2"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "single",
+              "multi",
+              "judge"
+            ]
+          },
+          "stem": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "selected": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "points": {
+            "type": "number",
+            "example": 1.5
+          },
+          "awarded": {
+            "type": "number"
+          }
         }
       },
       "GradeRequest": {
         "type": "object",
-        "required": ["items"],
+        "required": [
+          "items"
+        ],
         "properties": {
           "items": {
             "type": "array",
@@ -512,15 +988,31 @@
             "maxItems": 200,
             "items": {
               "type": "object",
-              "required": ["questionId"],
+              "required": [
+                "questionId"
+              ],
               "properties": {
-                "questionId": { "type": "string" },
+                "questionId": {
+                  "type": "string"
+                },
                 "selected": {
                   "description": "选项下标数组（如 [0,2]）、字母数组（[\"A\",\"C\"]）或逗号分隔字母（\"A,C\"）。",
                   "oneOf": [
-                    { "type": "array", "items": { "type": "integer" } },
-                    { "type": "array", "items": { "type": "string" } },
-                    { "type": "string" }
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "string"
+                    }
                   ]
                 }
               }
@@ -531,50 +1023,109 @@
       "ExamQuestion": {
         "type": "object",
         "properties": {
-          "number": { "type": "integer", "example": 1 },
-          "points": { "type": "integer", "example": 2 },
-          "id": { "type": "string" },
-          "chapter": { "type": "string" },
-          "type": { "type": "string" },
-          "stem": { "type": "string" },
-          "options": { "type": "array", "items": { "type": "string" } },
-          "source": { "type": "string" },
-          "tag": { "type": "string" }
+          "number": {
+            "type": "integer",
+            "example": 1
+          },
+          "points": {
+            "type": "number",
+            "example": 2
+          },
+          "id": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "stem": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          }
         }
       },
       "Exam": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "example": "exam_m9x2a_1c2d3e4f5a" },
-          "createdAt": { "type": "string", "format": "date-time" },
-          "expiresAt": { "type": "string", "format": "date-time" },
-          "settings": { "$ref": "#/components/schemas/ExamSettings" },
+          "id": {
+            "type": "string",
+            "example": "exam_m9x2a_1c2d3e4f5a"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/ExamSettings"
+          },
           "sections": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "id": { "type": "string" },
-                "name": { "type": "string" },
-                "short": { "type": "string" },
-                "rule": { "type": "string" },
-                "points": { "type": "integer" },
-                "count": { "type": "integer" },
-                "from": { "type": "integer" },
-                "to": { "type": "integer" }
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "short": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "integer"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "from": {
+                  "type": "integer"
+                },
+                "to": {
+                  "type": "integer"
+                }
               }
             }
           },
-          "questions": { "type": "array", "items": { "$ref": "#/components/schemas/ExamQuestion" } }
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamQuestion"
+            }
+          }
         }
       },
       "ExamResultItem": {
         "allOf": [
-          { "$ref": "#/components/schemas/QuestionResult" },
+          {
+            "$ref": "#/components/schemas/QuestionResult"
+          },
           {
             "type": "object",
             "properties": {
-              "number": { "type": "integer" }
+              "number": {
+                "type": "integer"
+              }
             }
           }
         ]
@@ -582,27 +1133,64 @@
       "ExamResult": {
         "type": "object",
         "properties": {
-          "examId": { "type": "string" },
-          "submittedAt": { "type": "string", "format": "date-time" },
-          "durationSeconds": { "type": "integer" },
-          "score": { "type": "integer", "example": 100 },
-          "totalScore": { "type": "integer", "example": 100 },
-          "questionCount": { "type": "integer", "example": 60 },
-          "answeredCount": { "type": "integer" },
-          "blankCount": { "type": "integer" },
-          "correctCount": { "type": "integer" },
-          "accuracy": { "type": "number", "example": 100 },
-          "passed": { "type": "boolean" },
+          "examId": {
+            "type": "string"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "durationSeconds": {
+            "type": "integer"
+          },
+          "score": {
+            "type": "number",
+            "example": 100
+          },
+          "totalScore": {
+            "type": "integer",
+            "example": 100
+          },
+          "questionCount": {
+            "type": "integer",
+            "example": 66
+          },
+          "answeredCount": {
+            "type": "integer"
+          },
+          "blankCount": {
+            "type": "integer"
+          },
+          "correctCount": {
+            "type": "integer"
+          },
+          "accuracy": {
+            "type": "number",
+            "example": 100
+          },
+          "passed": {
+            "type": "boolean"
+          },
           "typeStats": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "id": { "type": "string" },
-                "total": { "type": "integer" },
-                "correct": { "type": "integer" },
-                "score": { "type": "integer" },
-                "maxScore": { "type": "integer" }
+                "id": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "correct": {
+                  "type": "integer"
+                },
+                "score": {
+                  "type": "integer"
+                },
+                "maxScore": {
+                  "type": "integer"
+                }
               }
             }
           },
@@ -611,15 +1199,30 @@
             "items": {
               "type": "object",
               "properties": {
-                "id": { "type": "string" },
-                "total": { "type": "integer" },
-                "correct": { "type": "integer" },
-                "score": { "type": "integer" },
-                "maxScore": { "type": "integer" }
+                "id": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "correct": {
+                  "type": "integer"
+                },
+                "score": {
+                  "type": "integer"
+                },
+                "maxScore": {
+                  "type": "integer"
+                }
               }
             }
           },
-          "results": { "type": "array", "items": { "$ref": "#/components/schemas/ExamResultItem" } }
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamResultItem"
+            }
+          }
         }
       },
       "Error": {
@@ -627,10 +1230,19 @@
         "properties": {
           "error": {
             "type": "object",
-            "required": ["code", "message"],
+            "required": [
+              "code",
+              "message"
+            ],
             "properties": {
-              "code": { "type": "string", "example": "UNKNOWN_CHAPTER" },
-              "message": { "type": "string", "example": "未知章节：x" }
+              "code": {
+                "type": "string",
+                "example": "UNKNOWN_CHAPTER"
+              },
+              "message": {
+                "type": "string",
+                "example": "未知章节：x"
+              }
             }
           }
         }
@@ -641,7 +1253,9 @@
         "description": "请求参数不合法",
         "content": {
           "application/json": {
-            "schema": { "$ref": "#/components/schemas/Error" }
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
           }
         }
       },
@@ -649,7 +1263,9 @@
         "description": "资源不存在或已过期",
         "content": {
           "application/json": {
-            "schema": { "$ref": "#/components/schemas/Error" }
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
           }
         }
       }

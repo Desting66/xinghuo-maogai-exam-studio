@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 星火研习室 · 毛泽东思想和中国特色社会主义理论体系概论习题 API
+ * 毛研社 · 毛泽东思想和中国特色社会主义理论体系概论习题 API
  * 零依赖 Node.js 服务：静态站点 + REST 习题接口 + 随机组卷 + 服务端判分
  */
 import http from "node:http";
@@ -522,7 +522,7 @@ export async function createQuizApp(options = {}) {
       };
     });
     return {
-      name: "星火研习室习题 API",
+      name: "毛研社习题 API",
       version: API_VERSION,
       storageKey: bank.course.storageKey,
       course: bank.course.course,
@@ -607,7 +607,7 @@ export async function createQuizApp(options = {}) {
     if (pathname === "/api" && method === "GET") {
       sendJson(res, 200, {
         data: {
-          name: "星火研习室习题 API",
+          name: "毛研社习题 API",
           version: API_VERSION,
           course: bank.course.course.title,
           documentation: "/#/api",
@@ -979,7 +979,7 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   try {
     const { url } = await startServer();
-    console.log(`\n  星火研习室 · 毛泽东思想和中国特色社会主义理论体系概论习题网站`);
+    console.log(`\n  毛研社 · 毛泽东思想和中国特色社会主义理论体系概论习题网站`);
     console.log(`  ➜ 本地访问：${url}`);
     console.log(`  ➜ 习题接口：${url}/api`);
     console.log(`  ➜ 接口文档：${url}/#/api\n`);

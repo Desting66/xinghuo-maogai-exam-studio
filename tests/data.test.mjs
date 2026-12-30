@@ -11,15 +11,17 @@ test("题库、课程蓝图与考点速览结构完整", async () => {
   assert.equal(course.course.textbook.publisher, "高等教育出版社");
   assert.equal(course.course.textbook.isbn, "978-7-04-059903-9");
   assert.equal(course.course.textbook.title, "毛泽东思想和中国特色社会主义理论体系概论（2023年版）");
-  assert.deepEqual(course.chapters.map((chapter) => chapter.label), ["导论", "第一章", "第二章", "第三章", "第四章", "第五章", "第六章", "第七章", "第八章"]);
+  assert.deepEqual(course.chapters.map((chapter) => chapter.label), ["导论", "第一章", "第二章", "第三章", "第四章", "第五章", "第六章", "第七章", "第八章", "党的二十大政治报告"]);
   assert.equal(course.chapters[0].title, "马克思主义中国化时代化的历史进程与理论成果");
   assert.equal(course.chapters.find((chapter) => chapter.id === "ch5").label, "第五章");
   assert.equal(course.chapters.find((chapter) => chapter.id === "m1").title, "毛泽东思想及其历史地位");
-  assert.equal(questions.length, 1114);
-  assert.equal(new Set(questions.map((question) => question.id)).size, 1114);
+  assert.equal(questions.length, 1144);
+  assert.equal(new Set(questions.map((question) => question.id)).size, 1144);
   assert.equal(questions.filter((question) => question.source.startsWith("补充题")).length, 814);
-  assert.equal(course.chapters.length, 9);
-  assert.equal(review.modules.length, 9);
+  assert.equal(course.chapters.length, 10);
+  assert.equal(review.modules.length, 10);
+  assert.deepEqual(course.types.map((type) => type.points), [1.5, 2, 1]);
+  assert.equal(course.exam.suggestedMinutes, 45);
 
   const typeTotal = { single: 0, multi: 0, judge: 0 };
   for (const question of questions) {
@@ -38,7 +40,7 @@ test("题库、课程蓝图与考点速览结构完整", async () => {
       assert.deepEqual(question.options, ["正确", "错误"], `${question.id}: 判断题选项错误`);
     }
   }
-  assert.deepEqual(typeTotal, { single: 389, multi: 494, judge: 231 });
+  assert.deepEqual(typeTotal, { single: 404, multi: 499, judge: 241 });
 
   let weightTotal = 0;
   let blueprintTotal = 0;
@@ -56,7 +58,8 @@ test("题库、课程蓝图与考点速览结构完整", async () => {
       ch5: { single: 18, multi: 18, judge: 16 },
       ch6: { single: 68, multi: 148, judge: 26 },
       ch7: { single: 20, multi: 38, judge: 12 },
-      ch8: { single: 17, multi: 74, judge: 10 }
+      ch8: { single: 17, multi: 74, judge: 10 },
+      report20: { single: 15, multi: 5, judge: 10 }
     }[chapter.id];
     assert.deepEqual(counts, expectedCounts, `${chapter.label}: 题库分布不符合预期`);
 
@@ -71,7 +74,7 @@ test("题库、课程蓝图与考点速览结构完整", async () => {
     assert.equal(chapter.weight, chapterScore, `${chapter.label}: 权重应与该模块试卷分值占比一致`);
   }
   assert.equal(weightTotal, 100);
-  assert.equal(blueprintTotal, 60);
+  assert.equal(blueprintTotal, 66);
   assert.equal(blueprintScore, 100);
   assert.equal(course.exam.questionCount, blueprintTotal);
   assert.equal(course.exam.totalScore, blueprintScore);

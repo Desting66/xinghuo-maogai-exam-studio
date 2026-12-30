@@ -1,5 +1,5 @@
 /* ============================================================
-   星火研习室 · 毛泽东思想和中国特色社会主义理论体系概论习题研习
+   毛研社 · 毛泽东思想和中国特色社会主义理论体系概论习题研习
    单页应用：首页 / 章节练习 / 模拟考试 / 错题本 / 学习报告 / 考点速览 / 习题 API
    ============================================================ */
 (() => {
@@ -451,7 +451,7 @@
 
   function exportData() {
     const payload = {
-      app: "星火研习室",
+      app: "毛研社",
       exportedAt: new Date().toISOString(),
       storageKey: storageKey(),
       data: store
@@ -461,7 +461,7 @@
     const anchor = document.createElement("a");
     const stamp = new Date().toISOString().slice(0, 10).replaceAll("-", "");
     anchor.href = url;
-    anchor.download = `星火研习室-学习数据-${stamp}.json`;
+    anchor.download = `毛研社-学习数据-${stamp}.json`;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -736,7 +736,7 @@
     return `<div class="container home-page">
       <section class="hero">
         <div class="hero-copy">
-          <p class="hero-kicker"><span class="rule"></span>${esc(meta.course.edition)} · 高校思政课专题复习</p>
+          <p class="hero-kicker"><span class="rule"></span>高校思政课专题复习</p>
           <h1>把理论学深，<br><em>把题目做透。</em></h1>
           <p class="hero-lead">依据 2023 年版教材，<strong>${esc(String(stats.chapterCount))} 个研习模块、${esc(String(stats.questionCount))} 道习题</strong>，从章节练习到全真模考，让每一次作答都有清晰的反馈。</p>
           <div class="hero-actions">
@@ -744,7 +744,7 @@
             <a class="btn btn-ghost" href="#/practice">${icon("practice")} 先做章节练习</a>
           </div>
           <ul class="hero-points">
-            <li>${icon("check")} 严格按专题权重组卷</li>
+        <li>${icon("check")} 严格按模块权重组卷</li>
             <li>${icon("check")} 自动评分与逐题解析</li>
             <li>${icon("check")} 错题自动归档</li>
           </ul>
@@ -754,7 +754,7 @@
           <span class="hero-orbit two"></span>
           <span class="hero-watermark">星</span>
           <article class="blueprint-card">
-            <div class="bp-card-head"><strong>全真模拟 · 随机组卷</strong><span class="bp-card-year">${esc(meta.course.edition.replace("年版", ""))}</span></div>
+            <div class="bp-card-head"><strong>全真模拟 · 随机组卷</strong></div>
             <div class="bp-card-body">
               <div class="score-ring" style="--score: 100"><div><strong>${esc(String(exam.totalScore))}</strong><span>满分</span></div></div>
               <div class="bp-card-copy">
@@ -766,7 +766,7 @@
             <ul class="bp-card-list">
               ${meta.types.map((type, index) => `<li><span><i class="bp-dot${typeDots[index] || ""}"></i>${esc(type.name)}</span><b>${blueprintCount(type.id)} × ${type.points}</b></li>`).join("")}
             </ul>
-            <div class="bp-card-foot"><span>每次组卷，随机抽题</span><b>XINGHUO</b></div>
+            <div class="bp-card-foot"><span>每次组卷，随机抽题</span></div>
           </article>
           <span class="bp-seal">随机<br>组卷</span>
         </div>
@@ -776,7 +776,7 @@
 
       <section class="stat-strip" aria-label="题库与学习概览">
         <div class="stat-card"><span class="stat-icon tone-red">${icon("database")}</span><div class="stat-copy"><span class="stat-label">题库总量</span><span class="stat-value">${esc(String(stats.questionCount))}<small>道</small></span><span class="stat-note">单选 ${esc(String(stats.byType.single || 0))} · 多选 ${esc(String(stats.byType.multi || 0))} · 判断 ${esc(String(stats.byType.judge || 0))}</span></div></div>
-        <div class="stat-card"><span class="stat-icon tone-gold">${icon("layers")}</span><div class="stat-copy"><span class="stat-label">研习模块</span><span class="stat-value">${esc(String(stats.chapterCount))}<small>个</small></span><span class="stat-note">导论 + 八章（含活的灵魂）</span></div></div>
+        <div class="stat-card"><span class="stat-icon tone-gold">${icon("layers")}</span><div class="stat-copy"><span class="stat-label">研习模块</span><span class="stat-value">${esc(String(stats.chapterCount))}<small>个</small></span><span class="stat-note">导论 + 八章 + 二十大报告</span></div></div>
         <div class="stat-card"><span class="stat-icon tone-green">${icon("target")}</span><div class="stat-copy"><span class="stat-label">模考满分</span><span class="stat-value">${esc(String(exam.totalScore))}<small>分</small></span><span class="stat-note">${esc(String(exam.questionCount))} 题 · 建议 ${esc(String(exam.suggestedMinutes))} 分钟</span></div></div>
         <div class="stat-card"><span class="stat-icon tone-plum">${icon("wrong")}</span><div class="stat-copy"><span class="stat-label">待巩固错题</span><span class="stat-value">${wrongCount()}<small>道</small></span><span class="stat-note">答题后自动收录 · 可手动移出</span></div></div>
       </section>
@@ -785,7 +785,7 @@
 
       <section class="home-section">
         <div class="section-heading">
-          <div><span class="eyebrow">EXAM BLUEPRINT</span><h2>一张卷，怎么组？</h2><p>每次组卷都按模块权重与题型结构逐项抽取题目，再随机打乱同一题型内的题序。随机，但不跑偏。</p></div>
+          <div><span class="eyebrow">EXAM BLUEPRINT</span><h2>试卷组成</h2><p>每次组卷都按模块权重与题型结构逐项抽取题目，再随机打乱同一题型内的题序。随机，但不跑偏。</p></div>
         </div>
         <div class="blueprint-grid">
           <div class="blueprint-list">
@@ -813,7 +813,7 @@
 
       <section class="home-section">
         <div class="section-heading">
-          <div><span class="eyebrow">STUDY MODULES</span><h2>九个研习模块</h2><p>按 2023 年版教材的导论与第一至第八章整理，把知识拆成可以单独抽题、单独回看的研习单元。</p></div>
+          <div><span class="eyebrow">STUDY MODULES</span><h2>十个研习模块</h2><p>按 2023 年版教材的导论、第一至第八章及“党的二十大政治报告”整理，把知识拆成可以单独抽题、单独回看的研习单元。</p></div>
           <a class="text-link" href="#/review">查看考点速览 ${icon("arrow-right")}</a>
         </div>
         <div class="module-grid">
@@ -836,7 +836,7 @@
         <div class="api-callout-copy">
           <span class="eyebrow">OPEN QUIZ API</span>
           <h2>题库，也可以接入你的应用。</h2>
-          <p>开放的 JSON 习题接口：按模块、题型随机抽题，提交作答后由服务端判分；还可以创建按蓝图组卷的 60 题模拟试卷。</p>
+        <p>开放的 JSON 习题接口：按模块、题型随机抽题，提交作答后由服务端判分；还可以创建按蓝图组卷的 66 题模拟试卷。</p>
           <a class="btn btn-ghost" href="#/api">${icon("api")} 查看接口文档 ${icon("arrow-right")}</a>
         </div>
         <div class="api-terminal" aria-hidden="true">
@@ -986,13 +986,13 @@
           </div>
           <h2 class="question-stem">${esc(q.stem)}</h2>
           ${renderOptionButtons(displayQuestion, selected, { action: "practice-option", reveal: Boolean(outcome), disabled: Boolean(outcome), multi: q.type === "multi" })}
-          ${outcome ? feedbackHtml(outcome) : ""}
           <div class="question-footer">
             <span class="key-hint">${outcome ? "已自动保存 · Enter 继续" : `快捷键 1–${Math.min(6, q.options.length)} 选择 · Enter 确认`}</span>
             ${outcome
               ? `<button type="button" class="btn btn-primary" data-action="practice-next">${esc(nextLabel)} ${icon("arrow-right")}</button>`
               : `<button type="button" class="btn btn-primary" data-action="practice-confirm" ${selected.length === 0 ? "disabled" : ""}>确认答案 ${icon("arrow-right")}</button>`}
           </div>
+          ${outcome ? feedbackHtml(outcome) : ""}
         </article>
         <aside class="session-aside">
           <div class="aside-card">
@@ -1080,7 +1080,7 @@
     const meta = state.meta;
     const exam = meta.exam;
     return `<div class="container exam-page">
-      ${pageHeading("MOCK EXAM", "模拟考试", "按 9 个研习模块与题型结构随机组卷。先安心作答，交卷后统一判分，并生成逐题解析与模块表现。", `${icon("shield")} 全真结构 · 自动判分`)}
+      ${pageHeading("MOCK EXAM", "模拟考试", "按 10 个研习模块与题型结构随机组卷。先安心作答，交卷后统一判分，并生成逐题解析与模块表现。", `${icon("shield")} 全真结构 · 自动判分`)}
       <div class="exam-landing-grid">
         <section class="panel exam-intro">
           <span class="eyebrow">READY WHEN YOU ARE</span>
@@ -1093,7 +1093,7 @@
             <li>${icon("check")} 自动归档：错题和未答题进入错题本</li>
           </ul>
           <button type="button" class="btn btn-primary" data-action="start-exam">${icon("sparkle")} 随机组卷并开始 ${icon("arrow-right")}</button>
-          <p class="mini-note">${icon("clock")} 建议用时 ${exam.suggestedMinutes} 分钟 · 自由计时 · 支持暂存退出与继续作答</p>
+          <p class="mini-note">${icon("clock")} 建议用时 ${exam.suggestedMinutes} 分钟 · 自由计时 · ${esc(String(exam.format || "闭卷机考"))}结构 · 机考成绩占学生总评 ${esc(String(exam.courseWeight ?? 40))}%（以任课教师通知为准）</p>
         </section>
         <aside class="dark-panel exam-rules-card">
           <span class="eyebrow">EXAM BLUEPRINT</span>
@@ -1649,9 +1649,9 @@
     const textbook = state.meta.course.textbook;
     const textbookNote = textbook
       ? `本页依据${textbook.publisher}《${textbook.title}》整理。${textbook.scope}。本页是学习摘要，不替代教材原文。`
-      : "按学习主题整理为九个研习模块；本页是学习摘要，不替代教材原文。";
+      : "按学习主题整理为十个研习模块；本页是学习摘要，不替代教材原文。";
     return `<div class="container review-page">
-      ${pageHeading("QUICK REVIEW", "考点速览", "把九个研习模块的核心表述收拢成一张复习地图。先理解，再记忆，最后用练习检验。", `${icon("book")} 9 个模块 · 考前速览`)}
+      ${pageHeading("QUICK REVIEW", "考点速览", "把十个研习模块的核心表述收拢成一张复习地图。先理解，再记忆，最后用练习检验。", `${icon("book")} 10 个模块 · 考前速览`)}
       <div class="review-intro-note">${icon("sparkle")}<span>${esc(textbookNote)}</span></div>
       <div class="review-list">
         ${modules.map((module, index) => {
@@ -1710,11 +1710,11 @@
     const endpoints = [
       ["GET", "/api/health", "服务状态、版本与题库数量"],
       ["GET", "/api/meta", "课程信息、模块、题型、蓝图与题库统计"],
-      ["GET", "/api/chapters", "九个研习模块及其可抽题量"],
+      ["GET", "/api/chapters", "十个研习模块及其可抽题量"],
       ["GET", "/api/questions", "按模块、题型、题量检索或随机抽题"],
       ["GET", "/api/questions/:id", "按题目 ID 获取单题"],
       ["POST", "/api/grade", "提交作答，服务端逐题判分并返回解析"],
-      ["POST", "/api/exams", "按考试蓝图随机生成 60 题试卷（不含答案）"],
+      ["POST", "/api/exams", "按考试蓝图随机生成 66 题试卷（不含答案）"],
       ["GET", "/api/exams/:id", "重新取得尚未过期的试卷"],
       ["POST", "/api/exams/:id/submit", "交卷判分，返回成绩、题型/模块统计与逐题解析"],
       ["GET", "/api/exams/:id/result", "读取已提交试卷的判分结果"],
@@ -1737,7 +1737,7 @@
       ${pageHeading("QUIZ API", "习题接口", "一套可以直接接入刷题应用、小程序或教学平台的 JSON 习题接口。无需密钥，所有接口支持跨域（CORS）。", `${icon("api")} REST · JSON · CORS`)}
       <div class="api-overview-grid">
         <div class="api-info-card"><span>${icon("external")} Base URL</span><strong>${esc(origin)}<code style="display:inline">/api</code></strong></div>
-        <div class="api-info-card"><span>${icon("database")} 题库规模</span><strong>${state.meta.stats.questionCount} 道习题</strong><code>${state.meta.stats.chapterCount} 个模块 · 3 种题型 · 60 题模考蓝图</code></div>
+      <div class="api-info-card"><span>${icon("database")} 题库规模</span><strong>${state.meta.stats.questionCount} 道习题</strong><code>${state.meta.stats.chapterCount} 个模块 · 3 种题型 · ${state.meta.exam.questionCount} 题模考蓝图</code></div>
         <div class="api-info-card"><span>${icon("shield")} 调用约定</span><strong>开放 · 无需鉴权</strong><code>一次最多 200 题 · 试卷会话 24 小时有效</code></div>
       </div>
 
@@ -1782,7 +1782,7 @@
             <h2>${icon("shield")} 约定与错误</h2>
             <div class="api-steps">
               <div class="api-step"><span class="how-num">1</span><div><h3>作答格式</h3><p><code>selected</code> 推荐使用从 0 开始的选项下标数组，如 <code>[0, 2]</code>；也接受字母 <code>["A", "C"]</code> 或 <code>"A,C"</code>。多选题必须与正确答案完全一致才得分。</p></div></div>
-              <div class="api-step"><span class="how-num">2</span><div><h3>判分与准确率</h3><p><code>accuracy</code> 为 0–100 的百分数（保留一位小数）。<code>score</code> 按题型分值累计：单选 2 分、多选 3 分、判断 1 分；<code>/api/grade</code> 的分数仅供练习参考。</p></div></div>
+      <div class="api-step"><span class="how-num">2</span><div><h3>判分与准确率</h3><p><code>accuracy</code> 为 0–100 的百分数（保留一位小数）。<code>score</code> 按当前题型分值累计（本课程为单选 1.5 分、多选 2 分、判断 1 分）；<code>/api/grade</code> 的分数仅供练习参考。</p></div></div>
               <div class="api-step"><span class="how-num">3</span><div><h3>试卷会话</h3><p><code>POST /api/exams</code> 返回的试卷不包含答案。组卷会话保存在当前服务进程内，24 小时内有效；服务重启后需要重新组卷。</p></div></div>
               <div class="api-step"><span class="how-num">4</span><div><h3>统一错误结构</h3><p>成功响应使用 <code>data</code>；失败响应为 <code>{"error":{"code":"…","message":"…"}}</code>，并配合 400 / 404 / 405 等 HTTP 状态码。</p></div></div>
             </div>
@@ -1801,7 +1801,7 @@
               <button type="button" class="btn btn-outline" data-action="api-try" data-kind="exam">创建试卷</button>
             </div>
             <pre class="playground-output" id="apiOutput">// 点击上方按钮，看看接口返回了什么。</pre>
-            <p class="playground-note">“创建试卷”会占用一个 60 题会话；返回的题目不含答案。</p>
+    <p class="playground-note">“创建试卷”会占用一个 ${state.meta.exam.questionCount} 题会话；返回的题目不含答案。</p>
           </div>
 
           <section class="api-section">
@@ -2246,7 +2246,7 @@
 
     if (!state.meta || bootError) {
       mainEl.innerHTML = renderStateError();
-      document.title = "连接失败 · 星火研习室";
+      document.title = "连接失败 · 毛研社";
       if (scroll) window.scrollTo(0, 0);
       return;
     }
@@ -2274,7 +2274,7 @@
     if (currentRoute === "exam" && store.activeExam) startExamTimer();
     if (currentRoute === "review") ui.reviewOpenId = null;
 
-    document.title = `${title} · 星火研习室`;
+    document.title = `${title} · 毛研社`;
     if (scroll) window.scrollTo(0, 0);
   }
 

@@ -36,18 +36,18 @@ test("健康检查、元数据与 CORS", async () => {
   const health = await request("/api/health");
   assert.equal(health.status, 200);
   assert.equal(health.body.data.status, "ok");
-  assert.equal(health.body.data.questionCount, 1114);
+  assert.equal(health.body.data.questionCount, 1144);
 
   const meta = await request("/api/meta");
   assert.equal(meta.status, 200);
-  assert.equal(meta.body.data.stats.questionCount, 1114);
-  assert.equal(meta.body.data.chapters.length, 9);
-  assert.deepEqual(meta.body.data.stats.byType, { single: 389, multi: 494, judge: 231 });
+  assert.equal(meta.body.data.stats.questionCount, 1144);
+  assert.equal(meta.body.data.chapters.length, 10);
+  assert.deepEqual(meta.body.data.stats.byType, { single: 404, multi: 499, judge: 241 });
   assert.equal(meta.body.data.chapters.reduce((sum, chapter) => sum + chapter.weight, 0), 100);
 
   const chapters = await request("/api/chapters");
   assert.equal(chapters.status, 200);
-  assert.equal(chapters.body.data.length, 9);
+  assert.equal(chapters.body.data.length, 10);
 
   const preflight = await request("/api/grade", { method: "OPTIONS" });
   assert.equal(preflight.status, 204);
@@ -56,7 +56,7 @@ test("健康检查、元数据与 CORS", async () => {
 
   const review = await request("/api/review");
   assert.equal(review.status, 200);
-  assert.equal(review.body.data.modules.length, 9);
+  assert.equal(review.body.data.modules.length, 10);
 });
 
 test("取题筛选、答案隐藏、随机种子与单题接口", async () => {
@@ -79,7 +79,7 @@ test("取题筛选、答案隐藏、随机种子与单题接口", async () => {
   const pagination = await request("/api/questions?limit=7&offset=3");
   assert.equal(pagination.body.data.length, 7);
   assert.equal(pagination.body.pagination.offset, 3);
-  assert.equal(pagination.body.pagination.total, 1114);
+  assert.equal(pagination.body.pagination.total, 1144);
 
   const one = await request("/api/questions/m2-s06");
   assert.equal(one.status, 200);
@@ -134,23 +134,23 @@ test("服务端判分：单选、多选漏选、判断错误与字母写法", as
   assert.equal(unknown.status, 404);
 });
 
-test("随机组卷：60 题、100 分、不含答案、同种子可复现", async () => {
+test("随机组卷：66 题、100 分、不含答案、同种子可复现", async () => {
   const first = await request("/api/exams", { method: "POST", body: { seed: "api-test-seed" } });
   const second = await request("/api/exams", { method: "POST", body: { seed: "api-test-seed" } });
   assert.equal(first.status, 201);
   assert.equal(second.status, 201);
 
   const exam = first.body.data;
-  assert.equal(exam.questions.length, 60);
-  assert.equal(exam.sections.reduce((sum, section) => sum + section.count, 0), 60);
-  assert.deepEqual(exam.questions.map((question) => question.number), Array.from({ length: 60 }, (_, index) => index + 1));
+  assert.equal(exam.questions.length, 66);
+  assert.equal(exam.sections.reduce((sum, section) => sum + section.count, 0), 66);
+  assert.deepEqual(exam.questions.map((question) => question.number), Array.from({ length: 66 }, (_, index) => index + 1));
   assert.equal(exam.questions.reduce((sum, question) => sum + question.points, 0), 100);
   assert.deepEqual(
     exam.sections.map((section) => [section.id, section.count]),
-    [["single", 20], ["multi", 10], ["judge", 30]]
+    [["single", 30], ["multi", 19], ["judge", 17]]
   );
   const examChapters = new Set(exam.questions.map((question) => question.chapter));
-  for (const chapterId of ["intro", "m1", "m2", "m3", "m4", "ch5", "ch6", "ch7", "ch8"]) {
+  for (const chapterId of ["intro", "m1", "m2", "m3", "m4", "ch5", "ch6", "ch7", "ch8", "report20"]) {
     assert.ok(examChapters.has(chapterId), `试卷未覆盖模块 ${chapterId}`);
   }
   for (const question of exam.questions) {
@@ -180,16 +180,16 @@ test("交卷判分：满分、空卷、结果回查", async () => {
   const result = submitted.body.data;
   assert.equal(result.score, 100);
   assert.equal(result.totalScore, 100);
-  assert.equal(result.correctCount, 60);
+  assert.equal(result.correctCount, 66);
   assert.equal(result.blankCount, 0);
   assert.equal(result.accuracy, 100);
   assert.equal(result.passed, true);
   assert.equal(result.durationSeconds, 321);
-  assert.equal(result.results.length, 60);
-  assert.equal(result.typeStats.find((item) => item.id === "single").score, 40);
-  assert.equal(result.typeStats.find((item) => item.id === "multi").score, 30);
-  assert.equal(result.typeStats.find((item) => item.id === "judge").score, 30);
-  assert.equal(result.chapterStats.reduce((sum, item) => sum + item.total, 0), 60);
+  assert.equal(result.results.length, 66);
+  assert.equal(result.typeStats.find((item) => item.id === "single").score, 45);
+  assert.equal(result.typeStats.find((item) => item.id === "multi").score, 38);
+  assert.equal(result.typeStats.find((item) => item.id === "judge").score, 17);
+  assert.equal(result.chapterStats.reduce((sum, item) => sum + item.total, 0), 66);
   assert.ok(result.results.every((item) => item.correct && Array.isArray(item.answer) && item.explanation));
 
   const fetchedResult = await request(`/api/exams/${exam.id}/result`);
@@ -201,7 +201,7 @@ test("交卷判分：满分、空卷、结果回查", async () => {
   assert.equal(emptyResult.status, 200);
   assert.equal(emptyResult.body.data.score, 0);
   assert.equal(emptyResult.body.data.correctCount, 0);
-  assert.equal(emptyResult.body.data.blankCount, 60);
+  assert.equal(emptyResult.body.data.blankCount, 66);
   assert.equal(emptyResult.body.data.passed, false);
   assert.ok(emptyResult.body.data.results.every((item) => item.selected.length === 0 && !item.correct));
 
