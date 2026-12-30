@@ -1,5 +1,5 @@
 /* ============================================================
-   星火研习室 · GitHub Pages 在线版的浏览器内本地题库引擎
+   毛研社 · GitHub Pages 在线版的浏览器内本地题库引擎
    ------------------------------------------------------------
    GitHub Pages 只能托管静态文件，不能运行 Node.js 的 server.mjs。
    这个文件在浏览器里实现了与 Node 版 REST API 相同的数据结构：
@@ -241,7 +241,7 @@
       };
     });
     return {
-      name: "星火研习室习题 API",
+      name: "毛研社习题 API",
       version: API_VERSION,
       storageKey: bank.course.storageKey,
       course: bank.course.course,
@@ -546,7 +546,7 @@
       if (pathname === "/" && method === "GET") {
         return {
           data: {
-            name: "星火研习室习题 API",
+            name: "毛研社习题 API",
             version: API_VERSION,
             course: bank.course.course.title,
             documentation: "/#/api",

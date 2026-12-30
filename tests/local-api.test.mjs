@@ -157,8 +157,8 @@ test("本地组卷与 Node 版同种子同题序且不泄露答案", async () =>
   const remoteExam = remote.body.data;
   const localExam = localPayload.data;
 
-  assert.equal(localExam.questions.length, 60);
-  assert.equal(localExam.sections.reduce((sum, section) => sum + section.count, 0), 60);
+  assert.equal(localExam.questions.length, 66);
+  assert.equal(localExam.sections.reduce((sum, section) => sum + section.count, 0), 66);
   assert.equal(localExam.questions.reduce((sum, question) => sum + question.points, 0), 100);
   assert.deepEqual(localExam.settings, remoteExam.settings);
   assert.deepEqual(localExam.sections, remoteExam.sections);
@@ -194,14 +194,14 @@ test("本地交卷判分、结果回查与刷新后会话持久化", async () =>
   const submitted = await reopened.request(`/exams/${exam.id}/submit`, { method: "POST", body: submitBody });
   assert.equal(submitted.data.score, 100);
   assert.equal(submitted.data.totalScore, 100);
-  assert.equal(submitted.data.correctCount, 60);
+  assert.equal(submitted.data.correctCount, 66);
   assert.equal(submitted.data.blankCount, 0);
   assert.equal(submitted.data.accuracy, 100);
   assert.equal(submitted.data.passed, true);
   assert.equal(submitted.data.durationSeconds, 321);
-  assert.equal(submitted.data.typeStats.find((item) => item.id === "single").score, 40);
-  assert.equal(submitted.data.typeStats.find((item) => item.id === "multi").score, 30);
-  assert.equal(submitted.data.typeStats.find((item) => item.id === "judge").score, 30);
+  assert.equal(submitted.data.typeStats.find((item) => item.id === "single").score, 45);
+  assert.equal(submitted.data.typeStats.find((item) => item.id === "multi").score, 38);
+  assert.equal(submitted.data.typeStats.find((item) => item.id === "judge").score, 17);
 
   const resultAfterReload = await createLocalApi(bundle, { storage }).request(`/exams/${exam.id}/result`);
   assert.deepEqual(resultAfterReload.data, submitted.data);
@@ -218,28 +218,36 @@ test("本地交卷判分、结果回查与刷新后会话持久化", async () =>
   };
   assert.deepEqual(ignoreVolatile(submitted.data), ignoreVolatile(remoteSubmitted.body.data));
 
-  // 空卷交卷：0 分，60 题全空。
+  // 空卷交卷：0 分，66 题全空。
   const emptyExam = await local.request("/exams", { method: "POST", body: { seed: "pages-empty-seed" } });
   const empty = await local.request(`/exams/${emptyExam.data.id}/submit`, { method: "POST", body: {} });
   assert.equal(empty.data.score, 0);
-  assert.equal(empty.data.blankCount, 60);
+  assert.equal(empty.data.blankCount, 66);
   assert.equal(empty.data.passed, false);
   assert.ok(empty.data.results.every((item) => item.selected.length === 0 && !item.correct));
 });
 
 test("模拟卷权重与蓝图已按新题库调整，Node 版与在线版组卷一致", async () => {
-  const expectedWeights = [3, 7, 18, 15, 14, 3, 26, 5, 9];
-  const expectedBlueprintTotals = [2, 4, 11, 9, 9, 2, 15, 3, 5];
+  const expectedWeights = [5.5, 11, 10.5, 10.5, 10.5, 12, 10.5, 10.5, 10.5, 8.5];
+  const expectedBlueprintTotals = [4, 7, 7, 7, 7, 8, 7, 7, 6, 6];
   const remoteMeta = await http("/api/meta");
   const localMeta = await local.request("/meta");
 
   for (const payload of [remoteMeta.body.data, localMeta.data]) {
+    assert.equal(payload.chapters.length, 10);
+    assert.equal(payload.chapters.at(-1).id, "report20");
     assert.deepEqual(payload.chapters.map((chapter) => chapter.weight), expectedWeights);
     assert.deepEqual(payload.chapters.map((chapter) => chapter.blueprintTotal), expectedBlueprintTotals);
     assert.equal(payload.chapters.reduce((sum, chapter) => sum + chapter.weight, 0), 100);
-    assert.equal(payload.chapters.reduce((sum, chapter) => sum + chapter.blueprintTotal, 0), 60);
-    assert.equal(payload.stats.questionCount, 1114);
-    assert.deepEqual(payload.stats.byType, { single: 389, multi: 494, judge: 231 });
+    assert.equal(payload.chapters.reduce((sum, chapter) => sum + chapter.blueprintTotal, 0), 66);
+    assert.equal(payload.stats.questionCount, 1144);
+    assert.deepEqual(payload.stats.byType, { single: 404, multi: 499, judge: 241 });
+    assert.deepEqual(payload.types.map((type) => type.points), [1.5, 2, 1]);
+    assert.equal(payload.exam.questionCount, 66);
+    assert.equal(payload.exam.totalScore, 100);
+    assert.equal(payload.exam.suggestedMinutes, 45);
+    assert.equal(payload.exam.format, "闭卷机考");
+    assert.equal(payload.exam.courseWeight, 40);
     for (const chapter of payload.chapters) {
       const score = payload.types.reduce(
         (sum, type) => sum + (chapter.blueprint[type.id] || 0) * type.points,
@@ -272,7 +280,7 @@ test("GitHub Pages 构建产物完整且脚本按顺序加载", async () => {
   const outDir = await mkdtemp(path.join(os.tmpdir(), "xinghuo-pages-"));
   try {
     const result = await buildPages({ outDir });
-    assert.equal(result.files, 1114);
+    assert.equal(result.files, 1144);
     assert.equal(result.outDir, path.resolve(outDir));
 
     const indexHtml = await readFile(path.join(outDir, "index.html"), "utf8");
@@ -287,21 +295,23 @@ test("GitHub Pages 构建产物完整且脚本按顺序加载", async () => {
     const sandbox = { window: {} };
     vm.runInNewContext(dataScript, sandbox);
     const embedded = sandbox.window.__XINGHUO_QUIZ_DATA__;
-    assert.equal(embedded.questions.length, 1114);
-    assert.equal(embedded.meta.stats.questionCount, 1114);
+    assert.equal(embedded.questions.length, 1144);
+    assert.equal(embedded.meta.stats.questionCount, 1144);
     assert.equal(embedded.questions.filter((question) => question.source.startsWith("补充题")).length, 814);
+    assert.equal(embedded.questions.filter((question) => question.chapter === "report20").length, 30);
     assert.equal(embedded.openapi.openapi, "3.0.3");
-    assert.ok(embedded.review.modules.length === 9);
+    assert.ok(embedded.review.modules.length === 10);
 
     const embeddedApi = createLocalApi(embedded, { storage: new MemoryStorage() });
     const meta = await embeddedApi.request("/meta");
-    assert.equal(meta.data.stats.questionCount, 1114);
-    assert.deepEqual(asWire(meta.data.chapters.map((chapter) => chapter.weight)), [3, 7, 18, 15, 14, 3, 26, 5, 9]);
+    assert.equal(meta.data.stats.questionCount, 1144);
+    assert.equal(meta.data.exam.questionCount, 66);
+    assert.deepEqual(asWire(meta.data.chapters.map((chapter) => chapter.weight)), [5.5, 11, 10.5, 10.5, 10.5, 12, 10.5, 10.5, 10.5, 8.5]);
     const picked = await embeddedApi.request("/questions?chapter=m2&type=single&limit=200&includeAnswer=false");
     assert.equal(picked.data.length, 64);
     assert.equal("answer" in picked.data[0], false);
 
-    for (const file of ["favicon.svg", "openapi.json", ".nojekyll", "assets/styles.css", "assets/app.js", "assets/quiz-local-api.js"]) {
+    for (const file of ["favicon.svg", "openapi.json", ".nojekyll", "assets/styles.css", "assets/app.js", "assets/quiz-local-api.js", "assets/mao.png"]) {
       const content = await readFile(path.join(outDir, file));
       assert.ok(content.length >= 0, `${file} 应存在`);
     }
