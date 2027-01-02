@@ -18,6 +18,9 @@ test("题库、课程蓝图与考点速览结构完整", async () => {
   assert.equal(questions.length, 1144);
   assert.equal(new Set(questions.map((question) => question.id)).size, 1144);
   assert.equal(questions.filter((question) => question.source.startsWith("补充题")).length, 814);
+  const importedQuestions = questions.filter((question) => question.source.startsWith("补充题"));
+  assert.ok(importedQuestions.every((question) => question.explanation.length >= 50), "补充题解析应包含足够详细的知识点");
+  assert.ok(importedQuestions.every((question) => !question.explanation.startsWith("本题考查")), "补充题解析不应只写“本题考查”");
   assert.equal(course.chapters.length, 10);
   assert.equal(review.modules.length, 10);
   assert.deepEqual(course.types.map((type) => type.points), [1.5, 2, 1]);

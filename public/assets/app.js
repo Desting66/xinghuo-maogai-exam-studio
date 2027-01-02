@@ -1056,17 +1056,17 @@
         <div class="result-stat"><span class="stat-icon tone-gold">${icon("x")}</span><div><span>答错</span><strong>${counts.wrong}<small>题</small></strong></div></div>
         <div class="result-stat"><span class="stat-icon tone-plum">${icon("clock")}</span><div><span>用时</span><strong style="font-size:18px">${esc(formatLongDuration(duration))}</strong></div></div>
       </div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" data-action="practice-new">${icon("refresh")} 再练一组</button>
+        <a class="btn btn-outline" href="#/wrong">${icon("wrong")} 去错题本</a>
+        <a class="btn btn-text push" href="#/home">返回首页</a>
+      </div>
       ${wrongItems.length ? `<section class="result-section">
         <div class="result-section-head"><div><span class="eyebrow">REVIEW</span><h2>需要回看的题</h2><p>先把错题背后的考点弄明白，再开始下一组。</p></div></div>
         <div class="review-list">
           ${wrongItems.map((item) => reviewQuestionHtml(item, true)).join("")}
         </div>
       </section>` : `<div class="result-empty" style="margin-bottom:18px">这一组全部答对，保持这个节奏。</div>`}
-      <div class="result-actions">
-        <button type="button" class="btn btn-primary" data-action="practice-new">${icon("refresh")} 再练一组</button>
-        <a class="btn btn-outline" href="#/wrong">${icon("wrong")} 去错题本</a>
-        <a class="btn btn-text push" href="#/home">返回首页</a>
-      </div>
     </div>`;
   }
 
